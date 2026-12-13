@@ -1,7 +1,3 @@
----
-chapter: true
----
-
 # Getting started
 
 Vitetheme extends the default VitePress theme with Geist fonts, light and dark palettes, and [numbered code examples](./components.md#code-and-output).

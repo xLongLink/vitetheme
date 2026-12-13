@@ -1,27 +1,33 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useData, type DefaultTheme } from 'vitepress';
+import { useData } from 'vitepress';
+import { useLayout } from 'vitepress/theme-without-fonts';
 
-defineProps<{ label?: string }>();
-const { frontmatter, page, theme } = useData<DefaultTheme.Config>();
+const { page } = useData();
+const { sidebarGroups } = useLayout();
+
+function normalize(path: string) {
+    return path.replace(/\.(md|html)$/, '').replace(/\/index$/, '/');
+}
+
 const chapter = computed(() => {
-    const sidebar = theme.value.sidebar;
-    if (!frontmatter.value.chapter || !Array.isArray(sidebar)) return;
-    const path = `/${page.value.relativePath}`.replace(/\/index\.md$/, '/').replace(/\.md$/, '');
-    for (const group of sidebar) {
-        const item = group.items?.find(item => item.link === path);
-        if (item) return { label: group.text, icon: 'chapterIcon' in item ? item.chapterIcon : undefined };
+    const path = normalize(`/${page.value.relativePath}`);
+    for (const group of sidebarGroups.value) {
+        const item = group.items?.find(item => item.link && normalize(item.link) === path);
+        if (!item) continue;
+        const icon = 'chapterIcon' in item && typeof item.chapterIcon === 'string' ? item.chapterIcon : undefined;
+        if (group.text || icon) return { label: group.text, icon };
     }
 });
-const chapterLabel = computed(() => typeof frontmatter.value.chapter === 'string' ? frontmatter.value.chapter : chapter.value?.label);
 </script>
 
 <template>
-    <header class="intro section-intro">
-        <div v-if="label || chapterLabel" class="section-label">
-            <slot name="icon"><span v-if="chapter?.icon" v-html="chapter.icon" /></slot>
-            {{ label || chapterLabel }}
+    <header v-if="chapter" class="intro section-intro">
+        <div class="section-label">
+            <span v-if="chapter.icon" v-html="chapter.icon" />
+            {{ chapter.label }}
         </div>
         <slot />
     </header>
+    <slot v-else />
 </template>

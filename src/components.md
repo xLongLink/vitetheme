@@ -1,30 +1,25 @@
----
-chapter: true
----
-
 # Components
 
 Choose Purple or Teal in the navigation bar to preview the accent on links and examples.
 
 ## Section introductions
 
-Set `chapter: true` in Markdown frontmatter to center the first level-one heading under its sidebar group and icon. The heading keeps its Markdown anchor.
+Vitetheme centers the first `#` heading below the sidebar group name and page icon. For example, this page starts with:
 
 ```md
----
-chapter: true
----
-
 # Components
 ```
 
-Use `chapter: Guide` to specify the label directly. For an icon, create the sidebar item with `sidebarLink` from `vitetheme/config`:
+Define the group and icon once in `.vitepress/config.mts`:
 
 ```ts
 import { Blocks } from '@lucide/vue'
 import { sidebarLink } from 'vitetheme/config'
 
-const item = await sidebarLink({ text: 'Components', link: '/components', icon: Blocks })
+const sidebar = [{
+    text: 'Guide',
+    items: [await sidebarLink({ text: 'Components', link: '/components', icon: Blocks })]
+}]
 ```
 
 ## Code blocks {#code-and-output}

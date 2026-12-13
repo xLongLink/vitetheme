@@ -13,7 +13,7 @@ export default defineConfig({
     markdown: {
         config(md) {
             md.core.ruler.push('chapter-intro', ({ env, tokens, Token }) => {
-                if (!env.frontmatter?.chapter) return;
+                if (env.frontmatter?.sidebar === false || (env.frontmatter?.layout ?? 'doc') !== 'doc') return;
                 const start = tokens.findIndex(t => t.type === 'heading_open' && t.tag === 'h1' && t.level === 0);
                 if (start < 0) return;
                 const end = tokens.findIndex((t, i) => i > start && t.type === 'heading_close');
