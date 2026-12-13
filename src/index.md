@@ -7,6 +7,7 @@ layout: page
 
 <script setup>
 import { BookOpen, Frame, Heading, Palette, Terminal, Workflow } from '@lucide/vue'
+import HeroMark from '../.vitepress/HeroMark.vue'
 
 const features = [
     [BookOpen, 'Getting started', 'Install Vitetheme and connect it to your VitePress site.', './getting-started.html'],
@@ -22,9 +23,11 @@ const features = [
 
 <header class="intro">
 
-# A documentation theme for VitePress
+<div class="intro-copy">
 
-Vitetheme pairs Geist typography with interactive code examples, diagrams, and two accent colors for light and dark modes.
+# VitePress theme
+
+Geist typography, interactive examples, and diagrams for your docs.
 
 <div class="install-command">
 
@@ -34,13 +37,9 @@ npm i -D github:xLongLink/vitetheme
 
 </div>
 
-<svg viewBox="0 0 240 240" width="240" height="240" aria-hidden="true" fill="currentColor">
-  <path d="M8 32h64l80 176H88z" />
-  <path d="M88 208 168 32h64l-80 176z" />
-  <path d="M88 208 168 32h64l-80 176z" fill="white" opacity=".22" />
-  <path d="M88 208h64l-32-70z" fill="black" opacity=".24" />
-  <path d="M92 32h56l-28 62z" />
-</svg>
+</div>
+
+<HeroMark />
 
 </header>
 

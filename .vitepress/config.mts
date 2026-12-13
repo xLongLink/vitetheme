@@ -13,8 +13,10 @@ export default defineConfig({
     extends: preset,
     title: 'Vitetheme',
     base: '/vitetheme/',
+    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/vitetheme/mark.svg' }]],
     srcDir: 'src',
     themeConfig: {
+        logo: '/mark.svg',
         socialLinks: [{ icon: 'github', link: 'https://github.com/xLongLink/vitetheme' }],
         sidebar: [
             {

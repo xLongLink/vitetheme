@@ -61,17 +61,18 @@
 .VPDocFooter .pager-link .desc { display: flex; align-items: center; gap: 6px }
 .VPDocFooter .next .desc { justify-content: flex-end }
 .VPDocFooter .desc span { font-size: 16px }
-.VPNavBar .VPNavBarSearchButton, .VPNavBar .VPSwitchAppearance {
+.VPNavBar .VPNavBarSearchButton {
     height: 40px;
     border-radius: 24px;
     background: var(--vp-c-bg-alt);
 }
-.VPNavBar .appearance .VPSwitchAppearance .check { inset: 10px; transform: none; background: none; box-shadow: none }
+.VPNavBar .appearance .VPSwitchAppearance { height: 40px; border: 0; border-radius: 0; background: none }
+.VPNavBar .appearance .VPSwitchAppearance .check { inset: 11px; transform: none; background: none; box-shadow: none }
 .VPNavBar .VPSwitchAppearance .icon span { inset: 1px; width: 16px; height: 16px }
 .VPNavBar .VPSwitchAppearance .sun, .dark .VPNavBar .VPSwitchAppearance .moon { opacity: 0 }
 .VPNavBar .VPSwitchAppearance .moon, .dark .VPNavBar .VPSwitchAppearance .sun { opacity: 1 }
 @media (max-width: 767px) {
-    .VPNavBar .wrapper { padding-left: 12px }
+    .VPNavBar .wrapper > .container { max-width: none }
     .VPNavBar .VPNavBarSearchButton { width: 40px; padding: 0; justify-content: center }
     .VPNavBar .content-body .search { padding: 0 }
 }
@@ -93,7 +94,7 @@
     .VPNavBarTitle img.logo { height: 28px }
     .VPNavBar.has-sidebar .container > .content { padding: 0 }
     .VPNavBar.has-sidebar .content-body { padding: 0; margin: 0; height: 40px; background: transparent }
-    .VPNavBar .content-body .search { padding: 0; width: 160px; flex: none; margin-left: auto }
+    .VPNavBar .content-body .search { padding: 0; width: 200px; flex: none; margin-left: auto }
     .VPNavBar .search .VPNavBarSearchButton { width: 100%; height: 40px; padding: 0 12px }
     .VPNavBar .search .keys { display: none }
     .VPNavBar .content-body .appearance { order: 1 }
@@ -161,19 +162,20 @@
 }
 .overview .intro {
     grid-template-columns: minmax(0, 3fr) 2fr;
-    justify-items: start;
+    align-items: center;
+    justify-items: stretch;
     text-align: left;
     margin-bottom: clamp(36px, 5vw, 64px);
 }
-.overview .intro h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.08; font-weight: 500 }
+.overview .intro h1 { font-size: min(4.6vw, 58px); line-height: 1.08; font-weight: 600; text-transform: uppercase }
 .overview .intro > :is(img, svg) {
-    grid-area: 1 / 2 / 4;
     place-self: center;
-    width: min(60%, 240px);
+    width: min(76%, 320px);
     height: auto;
     color: var(--vp-c-brand-1);
 }
-.overview .intro > p { max-width: 560px; font-size: clamp(17px, 2vw, 20px); line-height: 1.5 }
+.intro-copy { min-width: 0 }
+.intro-copy p { margin: 8px 0 0; max-width: 560px; font-size: clamp(16px, 2vw, 18px); line-height: 1.5; color: var(--vp-c-text-2) }
 .vp-doc .code-example {
     margin: 28px auto;
     padding: 20px 4% 0;
@@ -194,7 +196,7 @@
 .vp-doc .blocks code { font-size: clamp(13px, 1.25vw, 15px); line-height: 1.6 }
 .overview .install-command {
     width: min(100%, 408px);
-    margin-top: 8px;
+    margin-top: 28px;
 }
 .install-command div.language-sh { margin: 0; border-radius: 11px }
 .install-command .lang { display: none }
@@ -228,10 +230,11 @@
 .vp-doc .core-links a:hover { border-color: var(--vp-c-text-3); background: var(--vp-c-bg-elv) }
 .core-links a:focus-visible { outline: 2px solid var(--vp-c-text-1); outline-offset: -2px }
 @media (max-width: 640px) {
-    .overview .intro { grid-template-columns: minmax(0, 1fr) 18%; column-gap: 12px }
-    .overview .intro h1 { font-size: clamp(26px, 7vw, 36px) }
-    .overview .intro > :is(img, svg) { grid-row: 1; width: 100% }
-    .overview .intro > p, .install-command { grid-column: 1 / -1 }
+    .overview .intro { grid-template-columns: minmax(0, 1fr) 18%; gap: 0 12px }
+    .intro-copy { display: contents }
+    .overview .intro h1 { font-size: min(5.8vw, 30px) }
+    .overview .intro > :is(img, svg) { grid-area: 1 / 2; width: 100% }
+    .intro-copy p, .install-command { grid-column: 1 / -1 }
     .install-command .language-sh code { white-space: pre-wrap; overflow-wrap: anywhere }
     .vp-doc :is(.code-example, .principle-visual) { margin: 28px -10px 24px; padding-top: 14px }
     .vp-doc .blocks code { padding-inline: 12px }
