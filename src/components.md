@@ -12,12 +12,12 @@ Define the group and icon once in `.vitepress/config.mts`:
 
 ```ts
 import { Blocks } from '@lucide/vue'
-import { sidebarLink } from 'vitetheme/config'
+import { sidebar } from 'vitetheme/config'
 
-const sidebar = [{
+const groups = await sidebar([{
     text: 'Guide',
-    items: [await sidebarLink({ text: 'Components', link: '/components', icon: Blocks })]
-}]
+    items: [{ text: 'Components', link: '/components', icon: Blocks }]
+}])
 ```
 
 ## Code blocks {#code-and-output}
@@ -45,5 +45,21 @@ For `example.com/docs/`, set `base: '/docs/'` in `.vitepress/config.mts`.
 `Flow` connects steps in order. Each step contains a label, a value, and an optional icon.
 
 <Principle caption="VitePress converts Markdown files into HTML pages.">
-    <Flow :steps="[['Source', 'Markdown', 'file'], ['Build', 'VitePress', 'terminal'], ['Output', 'HTML', 'check']]" />
+    <template #visual>
+        <Flow :steps="[['Source', 'Markdown', 'file'], ['Build', 'VitePress', 'terminal'], ['Output', 'HTML', 'check']]" />
+    </template>
 </Principle>
+
+For a process with two outputs, place `DiagramBranches` after the last shared step:
+
+```vue
+<Diagram>
+    <DiagramNode>Source</DiagramNode>
+    <DiagramArrow />
+    <DiagramNode>Build</DiagramNode>
+    <DiagramBranches>
+        <DiagramNode>HTML</DiagramNode>
+        <DiagramNode>Search index</DiagramNode>
+    </DiagramBranches>
+</Diagram>
+```

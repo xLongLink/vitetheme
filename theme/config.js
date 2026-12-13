@@ -8,6 +8,14 @@ export async function sidebarLink({ text, link, icon }) {
     return { text: chapterIcon + text, link, docFooterText: text, chapterIcon };
 }
 
+/** Build sidebar groups while keeping icon components out of the client config. */
+export function sidebar(groups) {
+    return Promise.all(groups.map(async ({ text, items }) => ({
+        text,
+        items: await Promise.all(items.map(sidebarLink))
+    })));
+}
+
 export default defineConfig({
     appearance: 'dark',
     markdown: {
@@ -32,6 +40,7 @@ export default defineConfig({
     },
     themeConfig: {
         aside: false,
+        lastUpdated: { formatOptions: { dateStyle: 'medium' } },
         docFooter: {
             prev: '<span class="vpi-arrow-left" aria-hidden="true"></span>Previous page',
             next: 'Next page<span class="vpi-arrow-right" aria-hidden="true"></span>'

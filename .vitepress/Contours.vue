@@ -22,13 +22,6 @@
 
 <style scoped>
 .contours {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    color: var(--vp-c-brand-1);
     mask-image: radial-gradient(ellipse 34% 28% at 30% 30%, #0001, black);
 }
 @media (prefers-reduced-motion: no-preference) {

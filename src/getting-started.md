@@ -37,6 +37,6 @@ Set `title`, `base`, navigation, and sidebar links in your own config. The prese
 
 ## Appearance
 
-The showcase uses Purple for links, active navigation items, and [component previews](./components.md). On your own site, Vitetheme includes a Purple and Teal picker by default.
+Set `themeConfig.accent` to `'Purple'` or `'Teal'` to fix the accent and hide the color picker. This showcase uses `'Purple'`. Omit `accent` to let readers choose their own color. `defaultAccent` sets the initial choice.
 
 The light and dark mode switch works independently. To follow the reader's system setting on the first visit, set `appearance: true` in `.vitepress/config.mts`.

@@ -6,61 +6,48 @@ layout: page
 ---
 
 <script setup>
-import { ArrowUpRight, BookOpen, ChevronRight, Frame, Heading, Palette, Terminal, Workflow } from '@lucide/vue'
+import { BookOpen, Frame, Heading, Palette, Terminal, Workflow } from '@lucide/vue'
 import Contours from '../.vitepress/Contours.vue'
-import '../.vitepress/landing.css'
 
 const features = [
-    [BookOpen, 'Getting started', 'Install Vitetheme and connect it to your VitePress site.', './getting-started.html'],
-    [Palette, 'Appearance', 'Set the default light or dark mode for your site.', './getting-started.html#appearance'],
-    [Heading, 'Section introductions', 'Show the sidebar label and icon above a chapter heading.', './components.html#section-introductions'],
-    [Terminal, 'Code blocks', 'Display numbered code examples with Markdown fences.', './components.html#code-and-output'],
-    [Frame, 'Preview panels', 'Frame a live example with a caption and an accent background.', './components.html#preview-panels'],
-    [Workflow, 'Processes', 'Connect labeled steps to show how a process works.', './components.html#processes']
+    {
+        text: 'Getting started', link: '/getting-started', icon: BookOpen,
+        description: 'Install Vitetheme and connect it to your VitePress site.'
+    },
+    {
+        text: 'Appearance', link: '/getting-started#appearance', icon: Palette,
+        description: 'Set the default light or dark mode for your site.'
+    },
+    {
+        text: 'Section introductions', link: '/components#section-introductions', icon: Heading,
+        description: 'Show the sidebar label and icon above a chapter heading.'
+    },
+    {
+        text: 'Code blocks', link: '/components#code-and-output', icon: Terminal,
+        description: 'Display numbered code examples with Markdown fences.'
+    },
+    {
+        text: 'Preview panels', link: '/components#preview-panels', icon: Frame,
+        description: 'Frame a live example with a caption and an accent background.'
+    },
+    {
+        text: 'Processes', link: '/components#processes', icon: Workflow,
+        description: 'Connect labeled steps to show how a process works.'
+    }
 ]
-
-/** Position the highlight relative to the hovered card. */
-function moveHighlight(event) {
-    if (event.pointerType === 'touch') return
-    const card = event.currentTarget
-    const bounds = card.getBoundingClientRect()
-    card.style.setProperty('--spot', `${event.clientX - bounds.left}px ${event.clientY - bounds.top}px`)
-}
 </script>
 
-<main class="vp-doc">
-
-<Contours />
-
-<header class="intro">
-
-<div class="intro-copy">
-
-<h1>VitePress <span>Theme</span></h1>
+<Landing :features="features">
+  <template #background><Contours /></template>
+  <template #title>VitePress <span>Theme</span></template>
 
 Geist typography, numbered code examples, and diagrams for your documentation.
 
-<div class="install-command">
-  <ChevronRight class="prompt" :size="18" aria-hidden="true" />
+<template #install>
 
 ```sh
 npm i -D github:xLongLink/vitetheme#main
 ```
 
-</div>
-
-</div>
-
-</header>
-
-<nav class="core-links" aria-label="Features">
-  <a v-for="[icon, title, description, href] in features" :key="href" :href="href" @pointermove="moveHighlight">
-    <ArrowUpRight class="card-arrow" :size="18" aria-hidden="true" />
-    <span class="core-link-content">
-      <strong><component :is="icon" :stroke-width="1.75" aria-hidden="true" />{{ title }}</strong>
-      <span>{{ description }}</span>
-    </span>
-  </a>
-</nav>
-
-</main>
+</template>
+</Landing>

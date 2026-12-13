@@ -3,7 +3,7 @@ defineProps<{ caption?: string }>();
 </script>
 
 <template>
-    <figure class="principle-visual">
+    <figure class="principle-visual" :class="{ visual: $slots.visual }">
         <div class="frame">
             <slot name="visual">
                 <div class="surface"><slot /></div>
@@ -15,6 +15,8 @@ defineProps<{ caption?: string }>();
 
 <style scoped>
 .principle-visual { margin-block: 32px }
+.principle-visual.visual { margin-block: 24px }
+.visual .frame { padding: 16px clamp(10px, 2cqw, 18px) }
 .frame {
     padding: clamp(16px, 4vw, 28px);
     border-radius: 18px;

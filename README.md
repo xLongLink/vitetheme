@@ -36,6 +36,7 @@ export default defineConfig<ThemeConfig>({
 
 Keep your own pages, logo, navigation, and deployment base in your site.
 Set `defaultAccent` to `Purple` or `Teal` for first-time visitors. The browser remembers each reader's selection for this site.
+Set `themeConfig.accent` instead to fix the color and hide the picker.
 The preset defaults to dark mode and hides the right outline. Override with
 `appearance: true` and `themeConfig: { aside: true }` as needed.
 
@@ -46,10 +47,12 @@ For a site under `docs/`, run `npx vitepress dev docs` from the project root.
 
 See [the Markdown example](src/components.md) for usage.
 
-- The first `#` heading automatically inherits the sidebar group name and the icon configured with `sidebarLink` from `vitetheme/config`.
+- [Landing page example](src/index.md): `Landing` renders feature cards from `text`, `description`, `link`, and `icon`. Supply artwork, a title, and a shell fence in the `background`, `title`, and `install` slots.
+- The first `#` heading inherits its group name and icon from `sidebar(groups)` or `sidebarLink(item)` in `vitetheme/config`.
 - Standard Markdown code fences include an accent frame, language label, line numbers, and a copy button.
 - `Principle` places an optional `caption` below the frame. Use `#visual` for diagrams that already have their own panels.
 - `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.
+- `Diagram` accepts `DiagramNode`, `DiagramArrow`, `DiagramBranches` and an optional `#summary` slot for custom processes.
 
 ## Preview this repository
 
