@@ -2,7 +2,7 @@
 
 # Components
 
-Choose Neutral, Purple, or Teal in the navigation bar to preview the accent on links and examples.
+Choose Purple or Teal in the navigation bar to preview the accent on links and examples.
 
 </SectionIntro>
 

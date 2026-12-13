@@ -62,7 +62,7 @@ button::after {
     margin-left: 3px;
     background: white;
 }
-button[aria-checked="true"]::before { background: var(--switch-accent, #087969) }
+button[aria-checked="true"]::before { background: var(--vp-c-brand-3) }
 button[aria-checked="true"]::after { transform: translateX(14px) }
 button:focus-visible { outline: 2px solid var(--vp-c-text-1) }
 @media (prefers-reduced-motion: no-preference) {

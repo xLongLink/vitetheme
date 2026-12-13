@@ -2,10 +2,10 @@
 import { onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
 
-const accents = ['Neutral', 'Purple', 'Teal'];
+const accents = ['Purple', 'Teal'];
 const { site } = useData();
 const key = `vitetheme:accent:${site.value.base}`;
-const selected = ref('Neutral');
+const selected = ref('Purple');
 
 onMounted(() => {
     try {
@@ -49,7 +49,6 @@ input {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--vp-c-text-2);
     cursor: pointer;
 }
 input[value="Purple"] { background: var(--accent-purple) }

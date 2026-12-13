@@ -3,7 +3,7 @@
     scroll-padding-top: 132px;
     --vp-font-family-base: 'Geist Variable', system-ui, sans-serif;
     --vp-font-family-mono: 'Geist Mono Variable', ui-monospace, monospace;
-    --engine-preview-background: radial-gradient(ellipse at top right, #c0dce1, transparent 62%), linear-gradient(155deg, #92bad3, #394a88);
+    --engine-preview-background: radial-gradient(ellipse at top right, #e5d2ff, transparent 62%), linear-gradient(155deg, #b899ea, #56378c);
     --vp-c-bg: #f3efe8;
     --vp-c-bg-alt: #eae5dc;
     --vp-c-bg-soft: #eae5dc;
@@ -14,10 +14,10 @@
     --vp-c-divider: #211f1c20;
     --accent-purple: #7035b5;
     --accent-teal: #006c65;
-    --vp-c-brand-1: var(--vp-c-text-1);
-    --vp-c-brand-2: var(--vp-c-text-2);
-    --vp-c-brand-3: var(--vp-c-text-1);
-    --vp-c-brand-soft: var(--vp-c-divider);
+    --vp-c-brand-1: var(--accent-purple);
+    --vp-c-brand-2: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
+    --vp-c-brand-3: #7035b5;
+    --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 15%, transparent);
     --vp-sidebar-bg-color: var(--vp-c-bg);
     --vp-sidebar-width: 240px;
     --vp-layout-max-width: 100%;
@@ -36,21 +36,10 @@
     --accent-purple: #bf99ff;
     --accent-teal: #41d6c3;
 }
-:root:has(.accents [value="Purple"]:checked) {
-    --vp-c-brand-1: var(--accent-purple);
-    --vp-c-brand-3: #7035b5;
-    --engine-preview-background: radial-gradient(ellipse at top right, #e5d2ff, transparent 62%), linear-gradient(155deg, #b899ea, #56378c);
-}
 :root:has(.accents [value="Teal"]:checked) {
     --vp-c-brand-1: var(--accent-teal);
     --vp-c-brand-3: #006c65;
     --engine-preview-background: radial-gradient(ellipse at top right, #bdf5e6, transparent 62%), linear-gradient(155deg, #6ecdc6, #135477);
-}
-:root:has(.accents input:checked:not([value="Neutral"])) {
-    --vp-c-brand-2: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
-    --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 15%, transparent);
-    --example-accent: var(--vp-c-brand-1);
-    --switch-accent: var(--vp-c-brand-3);
 }
 .Layout .VPSidebar { padding-inline: 20px }
 .VPSidebar .nav .group { width: 100%; padding: 0 }
@@ -238,7 +227,7 @@
 }
 .core-link-content { display: grid; gap: 10px }
 .core-link-content strong { display: grid; gap: 12px; font-size: 16px; font-weight: 500; line-height: 22px; text-wrap: balance }
-.core-link-content svg { flex: none; color: var(--example-accent, light-dark(#087969, #1ac9a8)) }
+.core-link-content svg { flex: none; color: var(--vp-c-brand-1) }
 .core-link-content > span { color: var(--vp-c-text-2); font-size: 15px; font-weight: 400; line-height: 1.55; text-wrap: pretty }
 .vp-doc .core-links a:hover { border-color: var(--vp-c-text-3); background: var(--vp-c-bg-elv) }
 .core-links a:focus-visible { outline: 2px solid var(--vp-c-text-1); outline-offset: -2px }

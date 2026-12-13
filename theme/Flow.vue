@@ -23,7 +23,7 @@ defineProps<{ steps: Step[] }>();
 .flow { text-anchor: middle; max-width: 640px }
 .flow.pair { max-width: 440px }
 rect { fill: #778ee21a; stroke: #778ee2 }
-g:last-child rect { fill: var(--vp-c-brand-soft); stroke: var(--example-accent, #10ab90) }
+g:last-child rect { fill: var(--vp-c-brand-soft); stroke: var(--vp-c-brand-1) }
 .value { font-size: 18px; font-weight: 700; fill: light-dark(#445ab6, #afc0ff) }
 g:last-child .value { fill: var(--vp-c-text-1) }
 </style>

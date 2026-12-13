@@ -34,7 +34,7 @@ export default defineConfig({
 ```
 
 Keep your own pages, logo, navigation, and deployment base in your site.
-Readers can choose Neutral, Purple, or Teal in the navigation bar. The browser remembers the accent for each site.
+The default accent is Purple. Readers can switch to Teal in the navigation bar. The browser remembers the accent for each site.
 The preset defaults to dark mode and hides the right outline. Override with
 `appearance: true` and `themeConfig: { aside: true }` as needed.
 
