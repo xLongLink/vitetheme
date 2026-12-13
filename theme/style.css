@@ -17,7 +17,6 @@
     --vp-c-brand-3: var(--vp-c-text-1);
     --vp-c-brand-soft: var(--vp-c-divider);
     --vp-sidebar-bg-color: var(--vp-c-bg);
-    --sidebar-divider: #a39d94;
     --vp-sidebar-width: 240px;
     --vp-layout-max-width: 100%;
     --vp-c-gutter: var(--vp-c-divider);
@@ -32,9 +31,8 @@
     --vp-c-text-2: #aaa;
     --vp-c-text-3: #949494;
     --vp-c-divider: #ffffff1a;
-    --sidebar-divider: #525252;
 }
-.Layout .VPSidebar { border-right: 1px solid var(--sidebar-divider); padding-inline: 20px }
+.Layout .VPSidebar { padding-inline: 20px }
 .VPSidebar .nav .group { width: 100%; padding: 0 }
 .VPSidebar .nav .group + .group { border: none }
 .VPSidebar .level-0 > .item { padding-inline: 8px }
@@ -75,7 +73,6 @@
         position: fixed;
         inset: 0 auto auto 0;
         width: var(--vp-sidebar-width);
-        border-right: 1px solid var(--sidebar-divider);
         height: 80px;
         padding: 8px 28px;
         background: var(--vp-sidebar-bg-color);
