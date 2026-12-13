@@ -1,6 +1,6 @@
 {
   "name": "vitetheme",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "license": "Apache-2.0",
   "repository": "github:xLongLink/vitetheme",
   "description": "A VitePress documentation theme with Geist typography and interactive examples.",
@@ -8,7 +8,9 @@
     ".": "./theme/index.ts",
     "./config": "./theme/config.js"
   },
-  "files": ["theme"],
+  "files": [
+    "theme"
+  ],
   "private": true,
   "type": "module",
   "scripts": {

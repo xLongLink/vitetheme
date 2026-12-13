@@ -2,12 +2,14 @@
 
 A reusable VitePress theme with Geist typography, light and dark palettes, local search, and interactive code examples.
 
+[Live showcase](https://xlonglink.github.io/vitetheme/) · [Component examples](https://xlonglink.github.io/vitetheme/components.html)
+
 ## Use in a project
 
 Install from GitHub with Node.js 22.12+, npm, and Git:
 
 ```sh
-npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#v0.1.0
+npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#v0.0.0
 ```
 
 In your VitePress site root, create `.vitepress/theme/index.ts`:
@@ -54,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173/. Run `npm run build` to check static rendering.
+Open http://localhost:5173/vitetheme/. Run `npm run build` to check static rendering.
 
 ## License
 
