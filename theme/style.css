@@ -179,11 +179,21 @@
 .intro-copy { min-width: 0 }
 .intro-copy p { margin: 8px 0 0; max-width: 560px; font-size: clamp(16px, 2vw, 18px); line-height: 1.5; color: var(--vp-c-text-2) }
 .vp-doc .principle-visual { margin-inline: calc(50% - 50cqw) }
+.vp-doc div[class*="language-"] > button.copy {
+    --vp-code-copy-copied-text-content: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .vp-doc div[class*="language-"] > button.copy.copied { animation: copy-check 280ms ease-out }
+}
+@keyframes copy-check {
+    from { background-size: 8px }
+    60% { background-size: 21px }
+}
 .vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode) {
-    --frame-top: 20px;
-    --frame-side: 4%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: 28px calc(50% - 50cqw);
-    padding: var(--frame-top) var(--frame-side) 0;
+    padding: 20px 4% 0;
     border-radius: 18px;
     background: var(--engine-preview-background);
     box-shadow: 0 0 150px #4273b619;
@@ -191,8 +201,9 @@
 
     & > button.copy + span.lang {
         position: static;
+        grid-area: 1 / 1;
         display: block;
-        padding: 0 12px;
+        padding: 0 36px 0 12px;
         line-height: 36px;
         min-height: 36px;
         border-radius: 10px 10px 0 0;
@@ -201,12 +212,17 @@
         opacity: 1;
     }
     & > button.copy {
-        top: calc(var(--frame-top) + 2px);
-        right: calc(var(--frame-side) + 6px);
-        width: 32px;
-        height: 32px;
+        position: static;
+        grid-area: 1 / 1;
+        justify-self: end;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background-color: transparent;
         background-size: 16px;
         opacity: 1;
+        &, &.copied { border-radius: 0 10px 0 0 }
+        &:hover { background-color: var(--vp-c-default-soft) }
     }
     & > pre {
         padding-block: 24px;
@@ -231,7 +247,7 @@
         user-select: none;
     }
     @media (max-width: 640px) {
-        --frame-top: 14px;
+        padding-top: 14px;
         margin: 28px -10px 24px;
         & code { padding-inline: 12px }
     }
