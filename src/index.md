@@ -12,7 +12,7 @@ import '../.vitepress/landing.css'
 
 const features = [
     [BookOpen, 'Getting started', 'Install Vitetheme and connect it to your VitePress site.', './getting-started.html'],
-    [Palette, 'Appearance', 'Choose an accent and set the default light or dark mode.', './getting-started.html#appearance'],
+    [Palette, 'Appearance', 'Set the default light or dark mode for your site.', './getting-started.html#appearance'],
     [Heading, 'Section introductions', 'Show the sidebar label and icon above a chapter heading.', './components.html#section-introductions'],
     [Terminal, 'Code blocks', 'Display numbered code examples with Markdown fences.', './components.html#code-and-output'],
     [Frame, 'Preview panels', 'Frame a live example with a caption and an accent background.', './components.html#preview-panels'],

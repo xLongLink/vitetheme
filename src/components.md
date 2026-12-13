@@ -1,7 +1,5 @@
 # Components
 
-Choose Purple or Teal in the navigation bar to preview the accent on links and examples.
-
 ## Section introductions
 
 Vitetheme centers the first `#` heading below the sidebar group name and page icon. For example, this page starts with:

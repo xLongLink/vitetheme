@@ -37,6 +37,6 @@ Set `title`, `base`, navigation, and sidebar links in your own config. The prese
 
 ## Appearance
 
-Use the two swatches in the navigation bar to switch between Purple and Teal. The accent applies to links, active navigation items, and [component previews](./components.md). The browser remembers your choice for this site.
+The showcase uses Purple for links, active navigation items, and [component previews](./components.md). On your own site, Vitetheme includes a Purple and Teal picker by default.
 
 The light and dark mode switch works independently. To follow the reader's system setting on the first visit, set `appearance: true` in `.vitepress/config.mts`.
