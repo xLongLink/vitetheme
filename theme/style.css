@@ -176,40 +176,63 @@
 }
 .intro-copy { min-width: 0 }
 .intro-copy p { margin: 8px 0 0; max-width: 560px; font-size: clamp(16px, 2vw, 18px); line-height: 1.5; color: var(--vp-c-text-2) }
-.vp-doc .code-example {
-    margin: 28px auto;
-    padding: 20px 4% 0;
+.vp-doc .principle-visual { margin-inline: calc(50% - 50cqw) }
+.vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode) {
+    --frame-top: 20px;
+    --frame-side: 4%;
+    margin: 28px calc(50% - 50cqw);
+    padding: var(--frame-top) var(--frame-side) 0;
     border-radius: 18px;
     background: var(--engine-preview-background);
     box-shadow: 0 0 150px #4273b619;
     overflow: hidden;
-}
-.vp-doc :is(.principle-visual, .code-example) { margin-inline: calc(50% - 50cqw) }
-.vp-doc .blocks { border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: 0 8px 22px #0006 }
-.vp-doc .blocks div[class*="language-"] { margin: 0; border-radius: 0 }
-.vp-doc .blocks pre {
-    padding-block: 24px;
-    max-height: 60vh;
-    scrollbar-width: thin;
-    scrollbar-color: var(--vp-c-text-3) transparent;
-}
-.vp-doc .blocks code { font-size: clamp(13px, 1.25vw, 15px); line-height: 1.6 }
-.vp-doc .code-example .toolbar + .panels div[class*="language-"] { overflow: visible }
-.vp-doc .code-example .toolbar + .panels [class*="language-"] > span.lang {
-    inset: -35px auto auto 12px;
-    line-height: 34px;
-    opacity: 1;
-}
-.code-example pre code { counter-reset: example-line }
-.code-example div:not(.line-numbers-mode) > pre > code > .line::before {
-    counter-increment: example-line;
-    content: counter(example-line);
-    display: inline-block;
-    width: 2ch;
-    margin-right: 2ch;
-    text-align: right;
-    color: var(--vp-c-text-3);
-    user-select: none;
+
+    & > button.copy + span.lang {
+        position: static;
+        display: block;
+        padding: 0 12px;
+        line-height: 36px;
+        min-height: 36px;
+        border-radius: 10px 10px 0 0;
+        border-bottom: 1px solid var(--vp-c-divider);
+        background: var(--vp-code-block-bg);
+        opacity: 1;
+    }
+    & > button.copy {
+        top: calc(var(--frame-top) + 2px);
+        right: calc(var(--frame-side) + 6px);
+        width: 32px;
+        height: 32px;
+        background-size: 16px;
+        opacity: 1;
+    }
+    & > pre {
+        padding-block: 24px;
+        background: var(--vp-code-block-bg);
+        max-height: 60vh;
+        scrollbar-width: thin;
+        scrollbar-color: var(--vp-c-text-3) transparent;
+    }
+    & code {
+        counter-reset: example-line;
+        font-size: clamp(13px, 1.25vw, 15px);
+        line-height: 1.6;
+    }
+    & code > .line { counter-increment: example-line }
+    & code > .line:not(.diff)::before {
+        content: counter(example-line);
+        display: inline-block;
+        width: 2ch;
+        margin-right: 2ch;
+        text-align: right;
+        color: var(--vp-c-text-3);
+        user-select: none;
+    }
+    @media (max-width: 640px) {
+        --frame-top: 14px;
+        margin: 28px -10px 24px;
+        & code { padding-inline: 12px }
+    }
 }
 .overview .install-command {
     width: min(100%, 408px);
@@ -253,8 +276,7 @@
     .overview .intro > :is(img, svg) { grid-area: 1 / 2; width: 100% }
     .intro-copy p, .install-command { grid-column: 1 / -1 }
     .install-command .language-sh code { white-space: pre-wrap; overflow-wrap: anywhere }
-    .vp-doc :is(.code-example, .principle-visual) { margin: 28px -10px 24px; padding-top: 14px }
-    .vp-doc .blocks code { padding-inline: 12px }
+    .vp-doc .principle-visual { margin: 28px -10px 24px; padding-top: 14px }
 }
 .lesson {
     width: 100%;

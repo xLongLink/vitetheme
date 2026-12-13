@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "Apache-2.0",
   "repository": "github:xLongLink/vitetheme",
-  "description": "A VitePress documentation theme with Geist typography and interactive examples.",
+  "description": "A VitePress documentation theme with Geist typography and numbered code examples.",
   "exports": {
     ".": "./theme/index.ts",
     "./config": "./theme/config.js"

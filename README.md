@@ -1,6 +1,6 @@
 # Vitetheme
 
-A reusable VitePress theme with Geist typography, light and dark palettes, local search, and interactive code examples.
+A reusable VitePress theme with Geist typography, light and dark palettes, local search, and numbered code examples.
 
 [Live showcase](https://xlonglink.github.io/vitetheme/) · [Component examples](https://xlonglink.github.io/vitetheme/components.html)
 
@@ -47,7 +47,7 @@ For a site under `docs/`, run `npx vitepress dev docs` from the project root.
 See [the Markdown example](src/components.md) for usage.
 
 - `SectionIntro` centers a heading and introduction. It accepts a `label` and an `icon` slot.
-- `CodeExample` wraps a code fence. Add a `console` slot to enable the output switch.
+- Standard Markdown code fences include an accent frame, language label, line numbers, and a copy button.
 - `Principle` frames content with an optional `caption`.
 - `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.
 

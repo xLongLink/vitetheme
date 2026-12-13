@@ -13,7 +13,7 @@ const features = [
     [BookOpen, 'Getting started', 'Install Vitetheme and connect it to your VitePress site.', './getting-started.html'],
     [Palette, 'Appearance', 'Choose an accent and set the default light or dark mode.', './getting-started.html#appearance'],
     [Heading, 'Section introductions', 'Group a section label, heading, and opening paragraph.', './components.html#section-introductions'],
-    [Terminal, 'Code and output', 'Switch between a code sample and its console output.', './components.html#code-and-output'],
+    [Terminal, 'Code blocks', 'Display numbered code examples with Markdown fences.', './components.html#code-and-output'],
     [Frame, 'Preview panels', 'Frame a live example with a caption and an accent background.', './components.html#preview-panels'],
     [Workflow, 'Processes', 'Connect labeled steps to show how a process works.', './components.html#processes']
 ]
@@ -27,7 +27,7 @@ const features = [
 
 # VitePress theme
 
-Geist typography, interactive examples, and diagrams for your docs.
+Geist typography, code examples, and diagrams for your docs.
 
 <div class="install-command">
 

@@ -20,28 +20,15 @@ Use these components directly in Markdown.
 </SectionIntro>
 ```
 
-## Code and output
+## Code blocks {#code-and-output}
 
-Use the switch to compare the code with its output.
-
-<CodeExample>
+Start a Markdown fence with ` ```python ` to get a framed example with line numbers and a copy button.
 
 ```python
 for bits in (8, 16, 24):
     values = 2 ** bits
     print(f"{bits} bits: {values:,} values")
 ```
-
-<template #console>
-
-```text
-8 bits: 256 values
-16 bits: 65,536 values
-24 bits: 16,777,216 values
-```
-
-</template>
-</CodeExample>
 
 ## Preview panels
 
