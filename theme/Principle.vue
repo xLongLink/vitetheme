@@ -4,27 +4,32 @@ defineProps<{ caption?: string }>();
 
 <template>
     <figure class="principle-visual">
+        <div class="frame">
+            <slot name="visual">
+                <div class="surface"><slot /></div>
+            </slot>
+        </div>
         <figcaption v-if="caption">{{ caption }}</figcaption>
-        <div class="surface"><slot /></div>
     </figure>
 </template>
 
 <style scoped>
-.principle-visual {
-    margin-block: 32px;
+.principle-visual { margin-block: 32px }
+.frame {
     padding: clamp(16px, 4vw, 28px);
     border-radius: 18px;
     background: var(--engine-preview-background);
 }
 figcaption {
-    width: fit-content;
-    margin: 0 auto 20px;
-    padding: 6px 14px;
-    border-radius: 24px;
-    background: #162332b3;
-    color: white;
+    margin-top: 10px;
+    color: var(--vp-c-text-2);
     font-size: 13px;
+    line-height: 1.5;
     text-align: center;
+    text-wrap: balance;
+}
+@media (max-width: 640px) {
+    .frame { padding: 14px }
 }
 .surface {
     padding: clamp(16px, 3vw, 24px);

@@ -295,7 +295,7 @@
     .overview .intro > :is(img, svg) { grid-area: 1 / 2; width: 100% }
     .intro-copy p, .install-command { grid-column: 1 / -1 }
     .install-command .language-sh code { white-space: pre-wrap; overflow-wrap: anywhere }
-    .vp-doc .principle-visual { margin: 28px -10px 24px; padding-top: 14px }
+    .vp-doc .principle-visual { margin: 28px -10px 24px }
 }
 .lesson {
     width: 100%;

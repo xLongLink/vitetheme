@@ -48,7 +48,7 @@ See [the Markdown example](src/components.md) for usage.
 
 - The first `#` heading automatically inherits the sidebar group name and the icon configured with `sidebarLink` from `vitetheme/config`.
 - Standard Markdown code fences include an accent frame, language label, line numbers, and a copy button.
-- `Principle` frames content with an optional `caption`.
+- `Principle` places an optional `caption` below the frame. Use `#visual` for diagrams that already have their own panels.
 - `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.
 
 ## Preview this repository

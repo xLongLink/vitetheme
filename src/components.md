@@ -34,11 +34,11 @@ for bits in (8, 16, 24):
 
 ## Preview panels
 
-`Principle` frames Markdown or a Vue component with an optional caption.
+`Principle` displays an optional caption below the frame. Use the default slot for Markdown or the `#visual` slot for a diagram that provides its own panels.
 
-<Principle caption="Site configuration">
+<Principle caption="The base path matches the directory where the site is published.">
 
-Set `base` to the path where the site is published. For example, a project at `example.com/docs/` uses `/docs/`.
+For `example.com/docs/`, set `base: '/docs/'` in `.vitepress/config.mts`.
 
 </Principle>
 
@@ -46,6 +46,6 @@ Set `base` to the path where the site is published. For example, a project at `e
 
 `Flow` connects steps in order. Each step contains a label, a value, and an optional icon.
 
-<Principle caption="Building a documentation site">
+<Principle caption="VitePress converts Markdown files into HTML pages.">
     <Flow :steps="[['Source', 'Markdown', 'file'], ['Build', 'VitePress', 'terminal'], ['Output', 'HTML', 'check']]" />
 </Principle>
