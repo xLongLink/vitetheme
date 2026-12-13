@@ -1,0 +1,60 @@
+# Vitetheme
+
+A reusable VitePress theme with Geist typography, light and dark palettes, local search, and interactive code examples.
+
+## Use in a project
+
+Install from a local checkout with Node.js 22.12+ and npm:
+
+```sh
+npm install -D vitepress@2.0.0-alpha.17 vue@3 --install-links ~/Documents/vitetheme
+```
+
+For shared projects, replace `--install-links ~/Documents/vitetheme` with the theme's Git URL and a commit hash, for example `git+https://github.com/OWNER/vitetheme.git#COMMIT`. This lets CI install the same version without a local checkout.
+
+In your VitePress site root, create `.vitepress/theme/index.ts`:
+
+```ts
+export { default } from 'vitetheme'
+```
+
+Add the preset to `.vitepress/config.mts`:
+
+```ts
+import { defineConfig } from 'vitepress'
+import preset from 'vitetheme/config'
+
+export default defineConfig({
+  extends: preset,
+  title: 'My project',
+  themeConfig: {
+    sidebar: [{ text: 'Getting started', link: '/' }]
+  }
+})
+```
+
+Keep your own pages, logo, navigation, and deployment base in your site.
+The preset defaults to dark mode and hides the right outline. Override with
+`appearance: true` and `themeConfig: { aside: true }` as needed.
+
+Create `index.md` in the site root and run `npx vitepress dev` there.
+For a site under `docs/`, run `npx vitepress dev docs` from the project root.
+
+## Components
+
+See [the Markdown example](src/components.md) for usage.
+
+- `SectionIntro` centers a heading and introduction. It accepts a `label` and an `icon` slot.
+- `CodeExample` wraps a code fence. Add a `console` slot to enable the output switch.
+- `Principle` frames content with an optional `caption`.
+- `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.
+
+## Preview this repository
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173/. Run `npm run build` to check static rendering.
+Only `theme/` and package metadata ship to consumers.
