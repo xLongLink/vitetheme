@@ -22,19 +22,20 @@ Add the preset to `.vitepress/config.mts`:
 
 ```ts
 import { defineConfig } from 'vitepress'
-import preset from 'vitetheme/config'
+import preset, { type ThemeConfig } from 'vitetheme/config'
 
-export default defineConfig({
+export default defineConfig<ThemeConfig>({
   extends: preset,
   title: 'My project',
   themeConfig: {
+    defaultAccent: 'Purple',
     sidebar: [{ text: 'Getting started', link: '/' }]
   }
 })
 ```
 
 Keep your own pages, logo, navigation, and deployment base in your site.
-The default accent is Purple. Readers can switch to Teal in the navigation bar. The browser remembers the accent for each site.
+Set `defaultAccent` to `Purple` or `Teal` for first-time visitors. The browser remembers each reader's selection for this site.
 The preset defaults to dark mode and hides the right outline. Override with
 `appearance: true` and `themeConfig: { aside: true }` as needed.
 

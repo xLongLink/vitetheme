@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
+import type { ThemeConfig } from './config.js';
 
 const accents = ['Purple', 'Teal'];
-const { site } = useData();
+const { site, theme } = useData<ThemeConfig>();
 const key = `vitetheme:accent:${site.value.base}`;
-const selected = ref('Purple');
+const selected = ref<string>(theme.value.defaultAccent ?? 'Purple');
 
 onMounted(() => {
     try {
