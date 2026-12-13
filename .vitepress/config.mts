@@ -20,7 +20,7 @@ export default defineConfig({
             {
                 text: 'Guide',
                 items: [
-                    await sidebarLink('Getting started', '/', BookOpen),
+                    await sidebarLink('Getting started', '/getting-started', BookOpen),
                     await sidebarLink('Components', '/components', Blocks)
                 ]
             }
