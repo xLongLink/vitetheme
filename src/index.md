@@ -4,10 +4,10 @@ Vitetheme extends the default VitePress theme with Geist fonts, light and dark p
 
 ## Install
 
-From your project's root, install the theme from a local checkout:
+From your project's root, install the theme from GitHub:
 
 ```sh
-npm install -D vitepress@2.0.0-alpha.17 vue@3 --install-links ~/Documents/vitetheme
+npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#v0.1.0
 ```
 
 ## Enable the theme

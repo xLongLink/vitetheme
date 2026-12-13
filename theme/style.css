@@ -38,9 +38,12 @@
 .VPSidebar .level-0 > .item { padding-inline: 8px }
 #VPSidebarNav .item h2.text { font-size: 12px; font-weight: 400; color: var(--vp-c-text-2) }
 .VPSidebar .level-0 > .items { margin: 4px 0 0 8px }
-.VPSidebar .level-1 .link { border-left: 1px solid var(--vp-c-divider); padding-left: 14px }
-.VPSidebar .level-1.is-active .link { border-color: var(--vp-c-text-1) }
-.VPSidebar .level-1 .link .text { display: flex; align-items: center; gap: 8px; line-height: 24px; font-weight: 380 }
+.VPSidebar .item > .link {
+    border-inline-start: 1px solid color-mix(in srgb, var(--vp-c-text-1) 22%, transparent);
+    padding-inline-start: 14px;
+}
+.VPSidebar .is-active > .item > .link { border-color: var(--vp-c-text-1) }
+.VPSidebar .item > .link .text { display: flex; align-items: center; gap: 8px; line-height: 24px; font-weight: 380 }
 .VPSidebar .link svg { flex: none }
 .VPNavBar .content-body :is(.appearance, .social-links) { margin: 0 0 0 8px }
 .VPNavBar .content-body :is(.appearance, .social-links)::before { display: none }

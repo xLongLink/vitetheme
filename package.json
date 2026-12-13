@@ -1,6 +1,8 @@
 {
   "name": "vitetheme",
   "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repository": "github:xLongLink/vitetheme",
   "description": "A VitePress documentation theme with Geist typography and interactive examples.",
   "exports": {
     ".": "./theme/index.ts",

@@ -4,13 +4,11 @@ A reusable VitePress theme with Geist typography, light and dark palettes, local
 
 ## Use in a project
 
-Install from a local checkout with Node.js 22.12+ and npm:
+Install from GitHub with Node.js 22.12+, npm, and Git:
 
 ```sh
-npm install -D vitepress@2.0.0-alpha.17 vue@3 --install-links ~/Documents/vitetheme
+npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#v0.1.0
 ```
-
-For shared projects, replace `--install-links ~/Documents/vitetheme` with the theme's Git URL and a commit hash, for example `git+https://github.com/OWNER/vitetheme.git#COMMIT`. This lets CI install the same version without a local checkout.
 
 In your VitePress site root, create `.vitepress/theme/index.ts`:
 
@@ -57,4 +55,7 @@ npm run dev
 ```
 
 Open http://localhost:5173/. Run `npm run build` to check static rendering.
-Only `theme/` and package metadata ship to consumers.
+
+## License
+
+[Apache 2.0](LICENSE). Adapted from the [EZstorages documentation theme](https://github.com/xLongLink/ezstorage/tree/main/docs/.vitepress/theme).
