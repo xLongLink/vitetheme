@@ -26,14 +26,18 @@ Use the switch to compare the code with its output.
 
 <CodeExample>
 
-```js
-console.log(2 ** 8)
+```python
+for bits in (8, 16, 24):
+    values = 2 ** bits
+    print(f"{bits} bits: {values:,} values")
 ```
 
 <template #console>
 
 ```text
-256
+8 bits: 256 values
+16 bits: 65,536 values
+24 bits: 16,777,216 values
 ```
 
 </template>
