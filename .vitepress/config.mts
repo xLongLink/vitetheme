@@ -8,9 +8,18 @@ export default defineConfig({
     base: '/vitetheme/',
     head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/vitetheme/mark.svg' }]],
     srcDir: 'src',
+    lastUpdated: true,
     themeConfig: {
         logo: '/mark.svg',
         socialLinks: [{ icon: 'github', link: 'https://github.com/xLongLink/vitetheme' }],
+        editLink: {
+            pattern: 'https://github.com/xLongLink/vitetheme/edit/main/src/:path',
+            text: 'Edit this page on GitHub'
+        },
+        lastUpdated: {
+            text: 'Last updated',
+            formatOptions: { dateStyle: 'medium' }
+        },
         sidebar: [
             {
                 text: 'Guide',
