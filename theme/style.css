@@ -61,6 +61,7 @@
 .VPDocFooter .pager-link .desc { display: flex; align-items: center; gap: 6px }
 .VPDocFooter .next .desc { justify-content: flex-end }
 .VPDocFooter .desc span { font-size: 16px }
+.VPLocalSearchBox .shell .search-keyboard-shortcuts { display: none }
 .VPNavBar .VPNavBarSearchButton {
     height: 40px;
     border-radius: 24px;
