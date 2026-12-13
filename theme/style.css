@@ -12,6 +12,8 @@
     --vp-c-text-2: #58554f;
     --vp-c-text-3: #6d6962;
     --vp-c-divider: #211f1c20;
+    --accent-purple: #7035b5;
+    --accent-teal: #006c65;
     --vp-c-brand-1: var(--vp-c-text-1);
     --vp-c-brand-2: var(--vp-c-text-2);
     --vp-c-brand-3: var(--vp-c-text-1);
@@ -31,6 +33,24 @@
     --vp-c-text-2: #aaa;
     --vp-c-text-3: #949494;
     --vp-c-divider: #ffffff1a;
+    --accent-purple: #bf99ff;
+    --accent-teal: #41d6c3;
+}
+:root:has(.accents [value="Purple"]:checked) {
+    --vp-c-brand-1: var(--accent-purple);
+    --vp-c-brand-3: #7035b5;
+    --engine-preview-background: radial-gradient(ellipse at top right, #e5d2ff, transparent 62%), linear-gradient(155deg, #b899ea, #56378c);
+}
+:root:has(.accents [value="Teal"]:checked) {
+    --vp-c-brand-1: var(--accent-teal);
+    --vp-c-brand-3: #006c65;
+    --engine-preview-background: radial-gradient(ellipse at top right, #bdf5e6, transparent 62%), linear-gradient(155deg, #6ecdc6, #135477);
+}
+:root:has(.accents input:checked:not([value="Neutral"])) {
+    --vp-c-brand-2: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
+    --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 15%, transparent);
+    --example-accent: var(--vp-c-brand-1);
+    --switch-accent: var(--vp-c-brand-3);
 }
 .Layout .VPSidebar { padding-inline: 20px }
 .VPSidebar .nav .group { width: 100%; padding: 0 }
@@ -42,7 +62,7 @@
     border-inline-start: 1px solid color-mix(in srgb, var(--vp-c-text-1) 22%, transparent);
     padding-inline-start: 14px;
 }
-.VPSidebar .is-active > .item > .link { border-color: var(--vp-c-text-1) }
+.VPSidebar .is-active > .item > .link { border-color: var(--vp-c-brand-1) }
 .VPSidebar .item > .link .text { display: flex; align-items: center; gap: 8px; line-height: 24px; font-weight: 380 }
 .VPSidebar .link svg { flex: none }
 .VPNavBar .content-body :is(.appearance, .social-links) { margin: 0 0 0 8px }
@@ -218,8 +238,7 @@
 }
 .core-link-content { display: grid; gap: 10px }
 .core-link-content strong { display: grid; gap: 12px; font-size: 16px; font-weight: 500; line-height: 22px; text-wrap: balance }
-.core-link-content svg { flex: none; color: #087969 }
-.dark .core-link-content svg { color: #1ac9a8 }
+.core-link-content svg { flex: none; color: var(--example-accent, light-dark(#087969, #1ac9a8)) }
 .core-link-content > span { color: var(--vp-c-text-2); font-size: 15px; font-weight: 400; line-height: 1.55; text-wrap: pretty }
 .vp-doc .core-links a:hover { border-color: var(--vp-c-text-3); background: var(--vp-c-bg-elv) }
 .core-links a:focus-visible { outline: 2px solid var(--vp-c-text-1); outline-offset: -2px }

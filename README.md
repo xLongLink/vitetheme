@@ -9,7 +9,7 @@ A reusable VitePress theme with Geist typography, light and dark palettes, local
 Install from GitHub with Node.js 22.12+, npm, and Git:
 
 ```sh
-npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#v0.0.0
+npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#main
 ```
 
 In your VitePress site root, create `.vitepress/theme/index.ts`:
@@ -34,6 +34,7 @@ export default defineConfig({
 ```
 
 Keep your own pages, logo, navigation, and deployment base in your site.
+Readers can choose Neutral, Purple, or Teal in the navigation bar. The browser remembers the accent for each site.
 The preset defaults to dark mode and hides the right outline. Override with
 `appearance: true` and `themeConfig: { aside: true }` as needed.
 

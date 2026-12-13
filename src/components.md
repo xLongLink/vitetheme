@@ -2,7 +2,7 @@
 
 # Components
 
-Use these components directly in Markdown.
+Choose Neutral, Purple, or Teal in the navigation bar to preview the accent on links and examples.
 
 </SectionIntro>
 
