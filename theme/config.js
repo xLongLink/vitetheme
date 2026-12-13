@@ -1,7 +1,31 @@
 import { defineConfig } from 'vitepress';
+import { h } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+
+/** Render the same icon for sidebar links and chapter headings. */
+export async function sidebarLink({ text, link, icon }) {
+    const chapterIcon = await renderToString(h(icon, { size: 16, strokeWidth: 1.75, 'aria-hidden': 'true' }));
+    return { text: chapterIcon + text, link, docFooterText: text, chapterIcon };
+}
 
 export default defineConfig({
     appearance: 'dark',
+    markdown: {
+        config(md) {
+            md.core.ruler.push('chapter-intro', ({ env, tokens, Token }) => {
+                if (!env.frontmatter?.chapter) return;
+                const start = tokens.findIndex(t => t.type === 'heading_open' && t.tag === 'h1' && t.level === 0);
+                if (start < 0) return;
+                const end = tokens.findIndex((t, i) => i > start && t.type === 'heading_close');
+                const open = new Token('html_block', '', 0);
+                const close = new Token('html_block', '', 0);
+                open.content = '<SectionIntro>';
+                close.content = '</SectionIntro>';
+                tokens.splice(end + 1, 0, close);
+                tokens.splice(start, 0, open);
+            });
+        }
+    },
     vite: {
         optimizeDeps: { exclude: ['vitetheme'] },
         ssr: { noExternal: ['vitetheme'] }

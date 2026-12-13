@@ -1,13 +1,6 @@
-import { BookOpen, Blocks, type LucideIcon } from '@lucide/vue';
+import { BookOpen, Blocks } from '@lucide/vue';
 import { defineConfig } from 'vitepress';
-import preset from 'vitetheme/config';
-import { h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
-
-async function sidebarLink(text: string, link: string, icon: LucideIcon) {
-    const svg = await renderToString(h(icon, { size: 16, strokeWidth: 1.75, 'aria-hidden': 'true' }));
-    return { text: svg + text, link, docFooterText: text };
-}
+import preset, { sidebarLink } from 'vitetheme/config';
 
 export default defineConfig({
     extends: preset,
@@ -22,8 +15,8 @@ export default defineConfig({
             {
                 text: 'Guide',
                 items: [
-                    await sidebarLink('Getting started', '/getting-started', BookOpen),
-                    await sidebarLink('Components', '/components', Blocks)
+                    await sidebarLink({ text: 'Getting started', link: '/getting-started', icon: BookOpen }),
+                    await sidebarLink({ text: 'Components', link: '/components', icon: Blocks })
                 ]
             }
         ]

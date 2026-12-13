@@ -46,7 +46,7 @@ For a site under `docs/`, run `npx vitepress dev docs` from the project root.
 
 See [the Markdown example](src/components.md) for usage.
 
-- `SectionIntro` centers a heading and introduction. It accepts a `label` and an `icon` slot.
+- Set `chapter: true` in frontmatter to center the first `#` heading under the sidebar group. Use `sidebarLink` from `vitetheme/config` to share its icon, or `chapter: Guide` to set the label directly.
 - Standard Markdown code fences include an accent frame, language label, line numbers, and a copy button.
 - `Principle` frames content with an optional `caption`.
 - `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.

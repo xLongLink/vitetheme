@@ -1,23 +1,30 @@
-<SectionIntro label="Guide">
+---
+chapter: true
+---
 
 # Components
 
 Choose Purple or Teal in the navigation bar to preview the accent on links and examples.
 
-</SectionIntro>
-
 ## Section introductions
 
-Wrap a heading and its opening paragraph in `SectionIntro` to center them below a section label, as shown at the top of this page.
+Set `chapter: true` in Markdown frontmatter to center the first level-one heading under its sidebar group and icon. The heading keeps its Markdown anchor.
 
 ```md
-<SectionIntro label="Guide">
+---
+chapter: true
+---
 
 # Components
+```
 
-Use these components directly in Markdown.
+Use `chapter: Guide` to specify the label directly. For an icon, create the sidebar item with `sidebarLink` from `vitetheme/config`:
 
-</SectionIntro>
+```ts
+import { Blocks } from '@lucide/vue'
+import { sidebarLink } from 'vitetheme/config'
+
+const item = await sidebarLink({ text: 'Components', link: '/components', icon: Blocks })
 ```
 
 ## Code blocks {#code-and-output}
