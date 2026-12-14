@@ -21,6 +21,7 @@
     mask-composite: intersect, add;
 }
 
+.vp-doc .install-command::after,
 .vp-doc .core-links a::after,
 .vp-doc .sketch-table .sheet::after,
 .vp-doc .principle-visual > .frame::after,
@@ -31,5 +32,5 @@
     z-index: 4;
     pointer-events: none;
     background: color-mix(in srgb, var(--vp-c-text-2) 55%, transparent);
-    mask: url('./sketch-border.svg') center / 100% 100% no-repeat;
+    mask: var(--frame-mask, url('./sketch-border.svg')) center / 100% 100% no-repeat;
 }
