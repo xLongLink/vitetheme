@@ -183,6 +183,7 @@
     text-wrap: pretty;
 }
 .vp-doc h1 { font-size: clamp(32px, 5vw, 40px); margin-bottom: 20px }
+.vp-doc h1 .header-anchor { display: none }
 .vp-doc h2 { font-size: clamp(26px, 4vw, 33px); margin: 48px 0 16px; border: 0; padding: 0 }
 .vp-doc h2 .header-anchor { top: 0 }
 .vp-doc h3 { font-size: clamp(21px, 3vw, 25px); margin: 32px 0 12px }
