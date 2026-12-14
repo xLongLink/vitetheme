@@ -43,9 +43,9 @@ export default defineConfig({
                 return `<MermaidDiagram source="${md.utils.escapeHtml(content)}" />\n`;
             };
 
-            md.renderer.rules.table_open = (tokens, index, options, env) => env.frontmatter?.sketchTables
+            md.renderer.rules.table_open = (tokens, index, options, env) => env.frontmatter?.sketchTables !== false
                 ? '<SketchTable><table>\n' : '<div class="table-frame"><div class="table-scroll"><table>\n';
-            md.renderer.rules.table_close = (tokens, index, options, env) => env.frontmatter?.sketchTables
+            md.renderer.rules.table_close = (tokens, index, options, env) => env.frontmatter?.sketchTables !== false
                 ? '</table></SketchTable>\n' : '</table></div></div>\n';
 
             md.core.ruler.push('chapter-intro', ({ env, tokens, Token }) => {

@@ -1,7 +1,3 @@
----
-sketchTables: true
----
-
 # Components
 
 ## Section introductions
@@ -36,7 +32,7 @@ for bits in (8, 16, 24):
 
 ## Tables
 
-Set `sketchTables: true` in the page frontmatter for handwritten tables.
+Tables use the handwritten style by default. Set `sketchTables: false` in the page frontmatter for standard tables.
 Both table styles support separators. In the table body, use `---` in every cell
 for a single line or `===` for a double line above the next row.
 

@@ -56,7 +56,7 @@ onUnmounted(() => observer.disconnect());
     padding: 4px;
     overflow-x: auto;
 }
-.sheet { position: relative; min-width: 100%; width: max-content; background: var(--vp-c-bg-soft); border-radius: 10px }
+.sheet { position: relative; min-width: 100%; width: min-content; background: var(--vp-c-bg-soft); border-radius: 10px }
 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
 .sheet :deep(table) { position: relative; display: table; width: 100%; margin: 0; clip-path: inset(0 round 10px) }
 .sheet :deep(:is(th, td, tr, tr:nth-child(even))) {
@@ -67,9 +67,13 @@ svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible
     padding: 11px clamp(12px, 2.4cqw, 20px);
     font: 600 clamp(21px, 3cqw, 24px)/1.25 Caveat, cursive;
     color: var(--vp-c-text-1);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
+.sheet :deep(th:first-child:nth-last-child(2)) { width: 40% }
+.sheet :deep(:is(th, td)[style*="text-align:right"]) { white-space: nowrap }
+.sheet :deep(th:first-child) { min-width: 6em }
 .sheet :deep(th) { font-size: clamp(23px, 3.5cqw, 28px) }
-.sheet :deep(code) { font: inherit; color: inherit; background: transparent; padding: 0 }
+.sheet :deep(code) { font: inherit; color: inherit; background: transparent; padding: 0; white-space: inherit }
 .sheet :deep(tbody tr:hover) { background: color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent) }
 </style>
