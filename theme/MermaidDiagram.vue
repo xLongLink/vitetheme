@@ -39,22 +39,36 @@ onMounted(() => {
 .diagram {
     padding: 20px 4%;
     border-radius: 12px;
-    background: radial-gradient(ellipse at 20% 0%, #345c941a, transparent 55%),
-        radial-gradient(ellipse at 95% 90%, #20877618, transparent 50%), #090c0e;
-    color: #f6f7f9;
+    background: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-1);
     overflow-x: auto;
 }
 .diagram :deep(svg) { display: block; margin-inline: auto; height: auto }
 .diagram :deep(svg.flowchart) { max-width: 650px !important }
 .diagram :deep(.flowchart .label .row + .row tspan) { font-size: .88em }
-.diagram :deep(.flowchart .output .label-container path:first-child) { stroke: #102321 }
-.diagram :deep(.flowchart .output .label-container path:last-child) { stroke: #74e7d4 }
-.diagram :deep(.flowchart .flowchart-link) { stroke-width: 1.8px !important }
+.diagram :deep(.flowchart .rough-node) {
+    --card-color: var(--vp-c-text-2);
+    --card-tint: 9%;
+}
+.diagram :deep(.flowchart .rough-node.output) {
+    --card-color: var(--vp-c-brand-1);
+    --card-tint: 20%;
+}
+.diagram :deep(.flowchart .rough-node .label-container path:first-child) {
+    stroke: color-mix(in srgb, var(--card-color) var(--card-tint), var(--vp-c-bg-soft));
+}
+.diagram :deep(.flowchart .rough-node .label-container path:last-child) { stroke: var(--card-color) }
+.diagram :deep(.flowchart text), .diagram :deep(.flowchart tspan) { fill: var(--vp-c-text-1) !important }
+.diagram :deep(.flowchart .edgeLabel rect) { fill: var(--vp-c-bg-soft) !important }
+.diagram :deep(.flowchart .flowchart-link) {
+    stroke: var(--vp-c-brand-1) !important;
+    stroke-width: 1.8px !important;
+}
 .diagram :deep(.flowchart marker[id$="-pointEnd"]) { overflow: visible }
 .diagram :deep(.flowchart marker[id$="-pointEnd"] path) {
     d: path("M-7 -3 L4 5 -7 13");
     fill: none !important;
-    stroke: #f6f7f9 !important;
+    stroke: var(--vp-c-brand-1) !important;
     stroke-width: 2.5px !important;
     stroke-linecap: round;
     stroke-linejoin: round;

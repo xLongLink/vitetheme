@@ -50,7 +50,7 @@ flowchart LR
     B --> C("Output<br/>HTML"):::output
 ```
 
-Use parentheses for rounded cards and `:::output` for teal results. To show two outputs, draw two arrows from the same step:
+Use parentheses for rounded cards and `:::output` to highlight results in the theme accent. To show two outputs, draw two arrows from the same step:
 
 ```mermaid
 flowchart LR
