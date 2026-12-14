@@ -42,24 +42,19 @@ For `example.com/docs/`, set `base: '/docs/'` in `.vitepress/config.mts`.
 
 ## Processes
 
-`Flow` connects steps in order. Each step contains a label, a value, and an optional icon.
+Use a `mermaid` fence to draw a process.
 
-<Principle caption="VitePress converts Markdown files into HTML pages.">
-    <template #visual>
-        <Flow :steps="[['Source', 'Markdown', 'file'], ['Build', 'VitePress', 'terminal'], ['Output', 'HTML', 'check']]" />
-    </template>
-</Principle>
+```mermaid
+flowchart LR
+    A("Source<br/>Markdown") --> B("Build<br/>VitePress")
+    B --> C("Output<br/>HTML"):::output
+```
 
-For a process with two outputs, place `DiagramBranches` after the last shared step:
+Use parentheses for rounded cards and `:::output` for teal results. To show two outputs, draw two arrows from the same step:
 
-```vue
-<Diagram>
-    <DiagramNode>Source</DiagramNode>
-    <DiagramArrow />
-    <DiagramNode>Build</DiagramNode>
-    <DiagramBranches>
-        <DiagramNode>HTML</DiagramNode>
-        <DiagramNode>Search index</DiagramNode>
-    </DiagramBranches>
-</Diagram>
+```mermaid
+flowchart LR
+    A(Source) --> B(Build)
+    B --> C(HTML):::output
+    B --> D(Search index):::output
 ```

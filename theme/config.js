@@ -20,6 +20,13 @@ export default defineConfig({
     appearance: 'dark',
     markdown: {
         config(md) {
+            const fence = md.renderer.rules.fence;
+            md.renderer.rules.fence = (tokens, index, ...args) => {
+                const { info, content } = tokens[index];
+                if (info.trim() !== 'mermaid') return fence(tokens, index, ...args);
+                return `<MermaidDiagram source="${md.utils.escapeHtml(content)}" />\n`;
+            };
+
             md.renderer.rules.table_open = () => '<div class="table-frame"><div class="table-scroll"><table>\n';
             md.renderer.rules.table_close = () => '</table></div></div>\n';
 

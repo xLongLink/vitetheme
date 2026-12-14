@@ -25,7 +25,7 @@ Vitetheme extends the default VitePress theme and enables local search.
 - 📖 **Section introductions:** Display the sidebar group and page icon above the first heading.
 - 💻 **Code blocks:** Add line numbers, a language label, and a copy button with standard Markdown fences.
 - 🖼️ **Preview panels:** Wrap a live example in `Principle` and add an optional caption.
-- 🔀 **Process diagrams:** Connect steps with `Flow` or show branching paths with `Diagram`.
+- 🔀 **Process diagrams:** Use `mermaid` fences for hand-drawn diagrams with Caveat lettering.
 
 <br />
 

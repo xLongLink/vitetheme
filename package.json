@@ -22,7 +22,8 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
-    "@lucide/vue": "^1.91.0"
+    "@lucide/vue": "^1.91.0",
+    "mermaid": "^11.17.2"
   },
   "peerDependencies": {
     "vitepress": "2.0.0-alpha.17",
