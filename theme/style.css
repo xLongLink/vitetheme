@@ -280,7 +280,7 @@
         }
         & > pre {
             border-radius: 0 0 10px 10px;
-            padding-block: 24px;
+            padding-block: 12px 24px;
             background: var(--vp-code-block-bg);
             max-height: 60vh;
             scrollbar-width: thin;
