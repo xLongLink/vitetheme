@@ -13,13 +13,6 @@ function href(link: string) {
     const path = site.value.cleanUrls ? link : link.replace(/\/[^/.?#]+(?=[?#]|$)/, '$&.html');
     return withBase(path);
 }
-
-function moveHighlight(event: PointerEvent) {
-    if (event.pointerType === 'touch') return;
-    const card = event.currentTarget as HTMLElement;
-    const bounds = card.getBoundingClientRect();
-    card.style.setProperty('--spot', `${event.clientX - bounds.left}px ${event.clientY - bounds.top}px`);
-}
 </script>
 
 <template>
@@ -36,7 +29,7 @@ function moveHighlight(event: PointerEvent) {
             </div>
         </header>
         <nav class="core-links" aria-label="Features">
-            <a v-for="{ link, text, description, icon } in features" :key="link" :href="href(link)" @pointermove="moveHighlight">
+            <a v-for="{ link, text, description, icon } in features" :key="link" :href="href(link)">
                 <ArrowUpRight class="card-arrow" :size="18" aria-hidden="true" />
                 <strong><component :is="icon" :stroke-width="1.75" aria-hidden="true" />{{ text }}</strong>
                 <span>{{ description }}</span>

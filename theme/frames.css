@@ -11,6 +11,7 @@
     stroke: var(--vp-c-text-2);
     stroke-width: 7px;
 }
+.vp-doc .core-links a::before,
 .vp-doc .sketch-table thead::before,
 .vp-doc .diagram .flowchart .rough-node .label-container path:first-child:not(:last-child) {
     mask:
@@ -20,6 +21,7 @@
     mask-composite: intersect, add;
 }
 
+.vp-doc .core-links a::after,
 .vp-doc .sketch-table .sheet::after,
 .vp-doc .principle-visual > .frame::after,
 .vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode)::after {
