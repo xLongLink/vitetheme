@@ -16,6 +16,7 @@
     --accent-purple: #7035b5;
     --accent-blue: #1856b5;
     --accent-emerald: #006b47;
+    --accent-slate: #475569;
     --vp-c-brand-1: var(--accent-purple);
     --vp-c-brand-2: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
     --vp-c-brand-3: #7035b5;
@@ -38,6 +39,7 @@
     --accent-purple: #bf99ff;
     --accent-blue: #79baff;
     --accent-emerald: #43db9c;
+    --accent-slate: #b4c2d5;
 }
 :root:has(.Layout[data-accent="Blue"], .accents [value="Blue"]:checked) {
     --vp-c-brand-1: var(--accent-blue);
@@ -50,6 +52,12 @@
     --vp-c-brand-3: #006b47;
     --landing-highlight: light-dark(#00826b, #a0ffce);
     --engine-preview-background: radial-gradient(ellipse at top right, #bdf5da, transparent 62%), linear-gradient(155deg, #6ecda0, #105541);
+}
+:root:has(.Layout[data-accent="Slate"], .accents [value="Slate"]:checked) {
+    --vp-c-brand-1: var(--accent-slate);
+    --vp-c-brand-3: #475569;
+    --landing-highlight: light-dark(#64748b, #edf2fa);
+    --engine-preview-background: radial-gradient(ellipse at top right, #e2e8f0, transparent 62%), linear-gradient(155deg, #94a3b8, #334155);
 }
 .Layout .VPSidebar { padding-inline: 20px }
 .VPSidebar .nav .group { width: 100%; padding: 0 }

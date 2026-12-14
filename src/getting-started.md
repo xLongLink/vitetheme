@@ -37,7 +37,14 @@ Set `title`, `base`, navigation, and sidebar links in your own config. The prese
 
 ## Appearance
 
-Set `themeConfig.accent` to fix the accent and hide the color picker. LongLink uses `'Purple'` for Solutions, `'Blue'` for Python libraries and `'Emerald'` for services and workers. Each accent supports light and dark modes.
+Set `themeConfig.accent` to fix the accent and hide the color picker. Each accent supports light and dark modes.
+
+| Accent | Project type |
+| --- | --- |
+| `'Purple'` | LongLink Solutions |
+| `'Blue'` | Python libraries |
+| `'Emerald'` | Services and workers |
+| `'Slate'` | Platform and organization documentation |
 
 Omit `accent` to let readers choose their own color. `defaultAccent` sets the initial choice.
 
