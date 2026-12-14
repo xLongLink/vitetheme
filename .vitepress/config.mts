@@ -12,7 +12,7 @@ export default defineConfig<ThemeConfig>({
     srcDir: 'src',
     lastUpdated: true,
     themeConfig: {
-        defaultAccent: 'Slate',
+        accent: 'Slate',
         logo: '/mark.svg',
         socialLinks: [{ icon: 'github', link: 'https://github.com/xLongLink/vitetheme' }],
         editLink: {
