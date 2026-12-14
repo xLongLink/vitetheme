@@ -14,7 +14,8 @@
     --vp-c-text-3: #6d6962;
     --vp-c-divider: #211f1c20;
     --accent-purple: #7035b5;
-    --accent-teal: #006c65;
+    --accent-blue: #1856b5;
+    --accent-emerald: #006b47;
     --vp-c-brand-1: var(--accent-purple);
     --vp-c-brand-2: color-mix(in srgb, var(--vp-c-brand-1) 80%, var(--vp-c-text-1));
     --vp-c-brand-3: #7035b5;
@@ -35,13 +36,20 @@
     --vp-c-text-3: #949494;
     --vp-c-divider: #ffffff1a;
     --accent-purple: #bf99ff;
-    --accent-teal: #41d6c3;
+    --accent-blue: #79baff;
+    --accent-emerald: #43db9c;
 }
-:root:has(.Layout[data-accent="Teal"], .accents [value="Teal"]:checked) {
-    --vp-c-brand-1: var(--accent-teal);
-    --vp-c-brand-3: #006c65;
-    --landing-highlight: light-dark(#007b90, #75dcf4);
-    --engine-preview-background: radial-gradient(ellipse at top right, #bdf5e6, transparent 62%), linear-gradient(155deg, #6ecdc6, #135477);
+:root:has(.Layout[data-accent="Blue"], .accents [value="Blue"]:checked) {
+    --vp-c-brand-1: var(--accent-blue);
+    --vp-c-brand-3: #1856b5;
+    --landing-highlight: light-dark(#0073ad, #8fe2ff);
+    --engine-preview-background: radial-gradient(ellipse at top right, #c3eaff, transparent 62%), linear-gradient(155deg, #78b7f8, #183f87);
+}
+:root:has(.Layout[data-accent="Emerald"], .accents [value="Emerald"]:checked) {
+    --vp-c-brand-1: var(--accent-emerald);
+    --vp-c-brand-3: #006b47;
+    --landing-highlight: light-dark(#00826b, #a0ffce);
+    --engine-preview-background: radial-gradient(ellipse at top right, #bdf5da, transparent 62%), linear-gradient(155deg, #6ecda0, #105541);
 }
 .Layout .VPSidebar { padding-inline: 20px }
 .VPSidebar .nav .group { width: 100%; padding: 0 }

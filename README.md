@@ -20,7 +20,7 @@ numbered code examples, and diagrams you can write in Markdown.
 
 Vitetheme extends the default VitePress theme and enables local search.
 
-- 🎨 **Appearance:** Switch between light and dark modes and choose a purple or teal accent.
+- 🎨 **Appearance:** Switch between light and dark modes and choose a purple, blue or emerald accent.
 - 🏠 **Landing pages:** Use `Landing` to combine artwork, an install command, and feature cards. See the [showcase source](src/index.md).
 - 📖 **Section introductions:** Display the sidebar group and page icon above the first heading.
 - 💻 **Code blocks:** Add line numbers, a language label, and a copy button with standard Markdown fences.
@@ -75,7 +75,7 @@ Open [http://localhost:5173/](http://localhost:5173/). If your site lives in `do
 
 The theme registers [components you can use directly in Markdown](src/components.md). The preset supplies site defaults. Set your logo, navigation, and deployment base in `.vitepress/config.mts`.
 
-- **Accent:** Set `themeConfig.defaultAccent` to `'Purple'` or `'Teal'` for first-time visitors. The browser remembers each reader’s choice. Use `themeConfig.accent` instead to lock the color and hide the picker.
+- **Accent:** Set `themeConfig.defaultAccent` to `'Purple'`, `'Blue'` or `'Emerald'` for first-time visitors. The browser remembers each reader’s choice. Use `themeConfig.accent` instead to lock the color and hide the picker.
 - **Color mode:** The site starts in dark mode. Set `appearance: true` to follow the reader’s system preference on the first visit.
 - **Page outline:** Set `themeConfig.aside` to `true` to show the outline on the right.
 

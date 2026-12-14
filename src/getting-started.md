@@ -37,6 +37,8 @@ Set `title`, `base`, navigation, and sidebar links in your own config. The prese
 
 ## Appearance
 
-Set `themeConfig.accent` to `'Purple'` or `'Teal'` to fix the accent and hide the color picker. This showcase uses `'Purple'`. Omit `accent` to let readers choose their own color. `defaultAccent` sets the initial choice.
+Set `themeConfig.accent` to fix the accent and hide the color picker. LongLink uses `'Purple'` for Solutions, `'Blue'` for Python libraries and `'Emerald'` for services and workers. Each accent supports light and dark modes.
+
+Omit `accent` to let readers choose their own color. `defaultAccent` sets the initial choice.
 
 The light and dark mode switch works independently. To follow the reader's system setting on the first visit, set `appearance: true` in `.vitepress/config.mts`.

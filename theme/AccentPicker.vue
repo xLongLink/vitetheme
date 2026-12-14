@@ -11,7 +11,7 @@ const selected = ref<Accent>(theme.value.defaultAccent ?? 'Purple');
 onMounted(() => {
     try {
         const saved = localStorage.getItem(key);
-        selected.value = accents.find(accent => accent === saved) ?? selected.value;
+        selected.value = saved === 'Teal' ? 'Blue' : accents.find(accent => accent === saved) ?? selected.value;
     } catch {
         // Storage may be disabled.
     }
@@ -53,7 +53,8 @@ input {
     cursor: pointer;
 }
 input[value="Purple"] { background: var(--accent-purple) }
-input[value="Teal"] { background: var(--accent-teal) }
+input[value="Blue"] { background: var(--accent-blue) }
+input[value="Emerald"] { background: var(--accent-emerald) }
 input:checked { box-shadow: 0 0 0 2px var(--vp-c-bg-alt), 0 0 0 3px var(--vp-c-text-1) }
 input:focus-visible { outline: 2px solid var(--vp-c-text-1); outline-offset: 4px }
 @media (max-width: 480px) {
