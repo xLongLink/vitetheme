@@ -1,4 +1,5 @@
 :root {
+    --frame-padding: 1px;
     scrollbar-width: none;
     scroll-padding-top: 132px;
     --vp-font-family-base: 'Geist Variable', system-ui, sans-serif;
@@ -147,6 +148,27 @@
 .vp-doc table { font-variant-numeric: tabular-nums }
 .vp-doc th, .vp-doc td { line-height: 1.6 }
 .vp-doc th { white-space: nowrap }
+.vp-doc .table-scroll {
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--vp-c-bg-soft);
+    box-shadow: 0 4px 16px #0002;
+
+    & table { display: table; width: 100%; margin: 0 }
+    & :is(tr, th, td) { border: 0 }
+    & :is(th, td) { padding: 12px 18px }
+    & th {
+        color: var(--vp-c-text-1);
+        background: color-mix(in srgb, var(--vp-c-brand-1) 12%, var(--vp-c-bg-soft));
+    }
+    & tbody tr {
+        border-top: 1px solid var(--vp-c-divider);
+        background: var(--vp-c-bg-soft);
+        transition: background-color 150ms;
+    }
+    & tbody tr:nth-child(even) { background: var(--vp-c-bg-elv) }
+    & tbody tr:hover { background: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg-soft)) }
+}
 .Layout { --preview-width: 800px }
 .VPDoc .content-container { container-type: inline-size }
 .VPDoc.has-sidebar .content-container { max-width: var(--preview-width) }
@@ -169,15 +191,21 @@
     from { background-size: 8px }
     60% { background-size: 21px }
 }
+.vp-doc .table-frame,
 .vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     margin: 28px calc(50% - 50cqw);
-    padding: 20px 4% 0;
-    border-radius: 18px;
+    padding: var(--frame-padding);
+    border-radius: calc(10px + var(--frame-padding));
     background: var(--engine-preview-background);
     box-shadow: 0 0 150px #4273b619;
     overflow: hidden;
+    @media (max-width: 640px) {
+        margin: 28px -10px 24px;
+    }
+}
+.vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
     & > button.copy + span.lang {
         position: static;
@@ -205,6 +233,7 @@
         &:hover { background-color: var(--vp-c-default-soft) }
     }
     & > pre {
+        border-radius: 0 0 10px 10px;
         padding-block: 24px;
         background: var(--vp-code-block-bg);
         max-height: 60vh;
@@ -227,8 +256,6 @@
         user-select: none;
     }
     @media (max-width: 640px) {
-        padding-top: 14px;
-        margin: 28px -10px 24px;
         & code { padding-inline: 12px }
     }
 }

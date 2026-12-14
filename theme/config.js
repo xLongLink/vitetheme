@@ -20,6 +20,9 @@ export default defineConfig({
     appearance: 'dark',
     markdown: {
         config(md) {
+            md.renderer.rules.table_open = () => '<div class="table-frame"><div class="table-scroll"><table>\n';
+            md.renderer.rules.table_close = () => '</table></div></div>\n';
+
             md.core.ruler.push('chapter-intro', ({ env, tokens, Token }) => {
                 if (env.frontmatter?.sidebar === false || (env.frontmatter?.layout ?? 'doc') !== 'doc') return;
                 const start = tokens.findIndex(t => t.type === 'heading_open' && t.tag === 'h1' && t.level === 0);

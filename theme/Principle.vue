@@ -16,10 +16,9 @@ defineProps<{ caption?: string }>();
 <style scoped>
 .principle-visual { margin-block: 32px }
 .principle-visual.visual { margin-block: 24px }
-.visual .frame { padding: 16px clamp(10px, 2cqw, 18px) }
 .frame {
-    padding: clamp(16px, 4vw, 28px);
-    border-radius: 18px;
+    padding: var(--frame-padding);
+    border-radius: calc(12px + var(--frame-padding));
     background: var(--engine-preview-background);
 }
 figcaption {
@@ -29,9 +28,6 @@ figcaption {
     line-height: 1.5;
     text-align: center;
     text-wrap: balance;
-}
-@media (max-width: 640px) {
-    .frame { padding: 14px }
 }
 .surface {
     padding: clamp(16px, 3vw, 24px);
