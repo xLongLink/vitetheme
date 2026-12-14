@@ -1,0 +1,33 @@
+.vp-doc .sketch-table thead { position: relative }
+.vp-doc .sketch-table thead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--vp-c-text-2);
+    pointer-events: none;
+}
+.vp-doc .sketch-table th { position: relative }
+.vp-doc .diagram .flowchart .rough-node .label-container path:first-child:not(:last-child) {
+    stroke: var(--vp-c-text-2);
+    stroke-width: 7px;
+}
+.vp-doc .sketch-table thead::before,
+.vp-doc .diagram .flowchart .rough-node .label-container path:first-child:not(:last-child) {
+    mask:
+        linear-gradient(135deg, #000b, #0001 36% 68%, #0009) fill-box,
+        repeating-linear-gradient(135deg, #0009 0 .6px, transparent 1px 2.6px) fill-box,
+        repeating-linear-gradient(139deg, #0006 0 .5px, transparent .9px 4.3px) fill-box;
+    mask-composite: intersect, add;
+}
+
+.vp-doc .sketch-table .sheet::after,
+.vp-doc .principle-visual > .frame::after,
+.vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode)::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: 4;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--vp-c-text-2) 55%, transparent);
+    mask: url('./sketch-border.svg') center / 100% 100% no-repeat;
+}

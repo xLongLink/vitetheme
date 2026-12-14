@@ -19,6 +19,22 @@ export function sidebar(groups) {
 export default defineConfig({
     appearance: 'dark',
     markdown: {
+        preConfig(md) {
+            md.core.ruler.after('block', 'table-separators', ({ tokens }) => {
+                for (let i = 0; i < tokens.length; i++) {
+                    if (tokens[i].type !== 'tr_open' || tokens[i + 1]?.type !== 'td_open') continue;
+                    const marker = tokens[i + 2].content[0];
+                    if (marker !== '-' && marker !== '=') continue;
+                    let end = i + 1;
+                    while (tokens[end].type !== 'tr_close') end++;
+                    if (tokens[end + 1]?.type !== 'tr_open') continue;
+                    const cells = tokens.slice(i + 1, end).filter(token => token.type === 'inline');
+                    if (!cells.every(({ content }) => marker === '-' ? /^-{3,}$/.test(content) : /^={3,}$/.test(content))) continue;
+                    tokens[end + 1].attrJoin('class', marker === '-' ? 'rule-single' : 'rule-double');
+                    tokens.splice(i, end - i + 1);
+                }
+            });
+        },
         config(md) {
             const fence = md.renderer.rules.fence;
             md.renderer.rules.fence = (tokens, index, ...args) => {
@@ -27,8 +43,10 @@ export default defineConfig({
                 return `<MermaidDiagram source="${md.utils.escapeHtml(content)}" />\n`;
             };
 
-            md.renderer.rules.table_open = () => '<div class="table-frame"><div class="table-scroll"><table>\n';
-            md.renderer.rules.table_close = () => '</table></div></div>\n';
+            md.renderer.rules.table_open = (tokens, index, options, env) => env.frontmatter?.sketchTables
+                ? '<SketchTable><table>\n' : '<div class="table-frame"><div class="table-scroll"><table>\n';
+            md.renderer.rules.table_close = (tokens, index, options, env) => env.frontmatter?.sketchTables
+                ? '</table></SketchTable>\n' : '</table></div></div>\n';
 
             md.core.ruler.push('chapter-intro', ({ env, tokens, Token }) => {
                 if (env.frontmatter?.sidebar === false || (env.frontmatter?.layout ?? 'doc') !== 'doc') return;

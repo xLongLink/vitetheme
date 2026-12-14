@@ -7,9 +7,11 @@ import Landing from './Landing.vue';
 import MermaidDiagram from './MermaidDiagram.vue';
 import Principle from './Principle.vue';
 import SectionIntro from './SectionIntro.vue';
+import SketchTable from './SketchTable.vue';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import './style.css';
+import './frames.css';
 
 export default {
     extends: DefaultTheme,
@@ -33,5 +35,6 @@ export default {
         app.component('MermaidDiagram', MermaidDiagram);
         app.component('Principle', Principle);
         app.component('SectionIntro', SectionIntro);
+        app.component('SketchTable', SketchTable);
     }
 } satisfies Theme;

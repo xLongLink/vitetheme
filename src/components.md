@@ -1,3 +1,7 @@
+---
+sketchTables: true
+---
+
 # Components
 
 ## Section introductions
@@ -29,6 +33,30 @@ for bits in (8, 16, 24):
     values = 2 ** bits
     print(f"{bits} bits: {values:,} values")
 ```
+
+## Tables
+
+Set `sketchTables: true` in the page frontmatter for handwritten tables.
+Both table styles support separators. In the table body, use `---` in every cell
+for a single line or `===` for a double line above the next row.
+
+```md
+| Item | Count |
+| --- | ---: |
+| Scripts | 3 |
+| --- | --- |
+| Tests | 5 |
+| === | === |
+| **Total** | **8** |
+```
+
+| Item | Count |
+| --- | ---: |
+| Scripts | 3 |
+| --- | --- |
+| Tests | 5 |
+| === | === |
+| **Total** | **8** |
 
 ## Preview panels
 

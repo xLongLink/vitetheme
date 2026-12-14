@@ -17,9 +17,7 @@ defineProps<{ caption?: string }>();
 .principle-visual { margin-block: 32px }
 .principle-visual.visual { margin-block: 24px }
 .frame {
-    padding: var(--frame-padding);
-    border-radius: calc(12px + var(--frame-padding));
-    background: var(--engine-preview-background);
+    position: relative;
 }
 figcaption {
     margin-top: 10px;

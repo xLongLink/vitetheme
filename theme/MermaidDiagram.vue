@@ -48,27 +48,23 @@ onMounted(() => {
 .diagram :deep(.flowchart .label .row + .row tspan) { font-size: .88em }
 .diagram :deep(.flowchart .rough-node) {
     --card-color: var(--vp-c-text-2);
-    --card-tint: 9%;
 }
 .diagram :deep(.flowchart .rough-node.output) {
     --card-color: var(--vp-c-brand-1);
-    --card-tint: 20%;
-}
-.diagram :deep(.flowchart .rough-node .label-container path:first-child) {
-    stroke: color-mix(in srgb, var(--card-color) var(--card-tint), var(--vp-c-bg-soft));
 }
 .diagram :deep(.flowchart .rough-node .label-container path:last-child) { stroke: var(--card-color) }
 .diagram :deep(.flowchart text), .diagram :deep(.flowchart tspan) { fill: var(--vp-c-text-1) !important }
 .diagram :deep(.flowchart .edgeLabel rect) { fill: var(--vp-c-bg-soft) !important }
+.diagram :deep(.flowchart .edgeLabel text) { translate: 10px -19px }
 .diagram :deep(.flowchart .flowchart-link) {
-    stroke: var(--vp-c-brand-1) !important;
+    stroke: var(--vp-c-text-2) !important;
     stroke-width: 1.8px !important;
 }
 .diagram :deep(.flowchart marker[id$="-pointEnd"]) { overflow: visible }
 .diagram :deep(.flowchart marker[id$="-pointEnd"] path) {
     d: path("M-7 -3 L4 5 -7 13");
     fill: none !important;
-    stroke: var(--vp-c-brand-1) !important;
+    stroke: var(--vp-c-text-2) !important;
     stroke-width: 2.5px !important;
     stroke-linecap: round;
     stroke-linejoin: round;
