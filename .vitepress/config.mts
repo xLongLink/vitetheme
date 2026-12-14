@@ -2,11 +2,13 @@ import { BookOpen, Blocks } from '@lucide/vue';
 import { defineConfig } from 'vitepress';
 import preset, { sidebar, type ThemeConfig } from 'vitetheme/config';
 
+const base = '/vitetheme/';
+
 export default defineConfig<ThemeConfig>({
     extends: preset,
     title: 'Vitetheme',
-    base: '/vitetheme/',
-    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/vitetheme/mark.svg' }]],
+    base,
+    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}mark.svg` }]],
     srcDir: 'src',
     lastUpdated: true,
     themeConfig: {

@@ -202,61 +202,61 @@
     @media (max-width: 640px) {
         margin: 28px -10px 24px;
     }
-}
-.vp-doc div[class*="language-"]:not(.install-command *, .vp-code-group *, .custom-block *, .line-numbers-mode) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    &:where(:not(.table-frame)) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
 
-    & > button.copy + span.lang {
-        position: static;
-        grid-area: 1 / 1;
-        display: block;
-        padding: 0 36px 0 12px;
-        line-height: 36px;
-        min-height: 36px;
-        border-radius: 10px 10px 0 0;
-        border-bottom: 1px solid var(--vp-c-divider);
-        background: var(--vp-code-block-bg);
-        opacity: 1;
-    }
-    & > button.copy {
-        position: static;
-        grid-area: 1 / 1;
-        justify-self: end;
-        width: 36px;
-        height: 36px;
-        border: 0;
-        background-color: transparent;
-        background-size: 16px;
-        opacity: 1;
-        &, &.copied { border-radius: 0 10px 0 0 }
-        &:hover { background-color: var(--vp-c-default-soft) }
-    }
-    & > pre {
-        border-radius: 0 0 10px 10px;
-        padding-block: 24px;
-        background: var(--vp-code-block-bg);
-        max-height: 60vh;
-        scrollbar-width: thin;
-        scrollbar-color: var(--vp-c-text-3) transparent;
-    }
-    & code {
-        counter-reset: example-line;
-        font-size: clamp(13px, 1.25vw, 15px);
-        line-height: 1.6;
-    }
-    & code > .line { counter-increment: example-line }
-    & code > .line:not(.diff)::before {
-        content: counter(example-line);
-        display: inline-block;
-        width: 2ch;
-        margin-right: 2ch;
-        text-align: right;
-        color: var(--vp-c-text-3);
-        user-select: none;
-    }
-    @media (max-width: 640px) {
-        & code { padding-inline: 12px }
+        & > button.copy + span.lang {
+            position: static;
+            grid-area: 1 / 1;
+            display: block;
+            padding: 0 36px 0 12px;
+            line-height: 36px;
+            min-height: 36px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 1px solid var(--vp-c-divider);
+            background: var(--vp-code-block-bg);
+            opacity: 1;
+        }
+        & > button.copy {
+            position: static;
+            grid-area: 1 / 1;
+            justify-self: end;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            background-color: transparent;
+            background-size: 16px;
+            opacity: 1;
+            &, &.copied { border-radius: 0 10px 0 0 }
+            &:hover { background-color: var(--vp-c-default-soft) }
+        }
+        & > pre {
+            border-radius: 0 0 10px 10px;
+            padding-block: 24px;
+            background: var(--vp-code-block-bg);
+            max-height: 60vh;
+            scrollbar-width: thin;
+            scrollbar-color: var(--vp-c-text-3) transparent;
+        }
+        & code {
+            counter-reset: example-line;
+            font-size: clamp(13px, 1.25vw, 15px);
+            line-height: 1.6;
+        }
+        & code > .line { counter-increment: example-line }
+        & code > .line:not(.diff)::before {
+            content: counter(example-line);
+            display: inline-block;
+            width: 2ch;
+            margin-right: 2ch;
+            text-align: right;
+            color: var(--vp-c-text-3);
+            user-select: none;
+        }
+        @media (max-width: 640px) {
+            & code { padding-inline: 12px }
+        }
     }
 }
 @media (max-width: 640px) {

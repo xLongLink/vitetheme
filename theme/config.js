@@ -3,7 +3,7 @@ import { h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
 /** Render the same icon for sidebar links and chapter headings. */
-export async function sidebarLink({ text, link, icon }) {
+async function sidebarLink({ text, link, icon }) {
     const chapterIcon = await renderToString(h(icon, { size: 16, strokeWidth: 1.75, 'aria-hidden': 'true' }));
     return { text: chapterIcon + text, link, docFooterText: text, chapterIcon };
 }
@@ -54,7 +54,7 @@ export default defineConfig({
             options: {
                 detailedView: true,
                 translations: { button: { buttonText: 'Search docs', buttonAriaLabel: 'Search documentation' } },
-                miniSearch: { searchOptions: { prefix: true, fuzzy: 0.15, boost: { title: 5, titles: 2 } } }
+                miniSearch: { searchOptions: { fuzzy: 0.15, boost: { title: 5, titles: 2 } } }
             }
         }
     }

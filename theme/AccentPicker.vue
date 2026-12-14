@@ -1,23 +1,23 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
+import { accents, type Accent } from './accents';
 import type { ThemeConfig } from './config.js';
 
-const accents = ['Purple', 'Teal'];
 const { site, theme } = useData<ThemeConfig>();
 const key = `vitetheme:accent:${site.value.base}`;
-const selected = ref<string>(theme.value.defaultAccent ?? 'Purple');
+const selected = ref<Accent>(theme.value.defaultAccent ?? 'Purple');
 
 onMounted(() => {
     try {
         const saved = localStorage.getItem(key);
-        if (saved && accents.includes(saved)) selected.value = saved;
+        selected.value = accents.find(accent => accent === saved) ?? selected.value;
     } catch {
         // Storage may be disabled.
     }
 });
 
-function select(accent: string) {
+function select(accent: Accent) {
     selected.value = accent;
     try {
         localStorage.setItem(key, accent);
