@@ -52,7 +52,7 @@ onUnmounted(() => observer.disconnect());
 
 <style scoped>
 .sketch-table {
-    margin: 24px calc(50% - 50cqw - 4px);
+    margin: 24px -4px;
     padding: 4px;
     overflow-x: auto;
 }
