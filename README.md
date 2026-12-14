@@ -1,18 +1,45 @@
-# Vitetheme
+<div align="center">
 
-A reusable VitePress theme with Geist typography, light and dark palettes, local search, and numbered code examples.
+<img src="src/public/mark.svg" width="88" alt="" />
+
+<h1>Vitetheme</h1>
+
+A VitePress theme for technical documentation with Geist typography, <br />
+numbered code examples, and diagrams you can write in Markdown.
+
+[![Publish showcase](https://github.com/xLongLink/vitetheme/actions/workflows/pages.yml/badge.svg)](https://github.com/xLongLink/vitetheme/actions/workflows/pages.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 [Live showcase](https://xlonglink.github.io/vitetheme/) · [Component examples](https://xlonglink.github.io/vitetheme/components.html)
 
-## Use in a project
+</div>
 
-Install from GitHub with Node.js 22.12+, npm, and Git:
+<br />
+
+## What it does
+
+Vitetheme extends the default VitePress theme and enables local search.
+
+- 🎨 **Appearance:** Switch between light and dark modes and choose a purple or teal accent.
+- 🏠 **Landing pages:** Use `Landing` to combine artwork, an install command, and feature cards. See the [showcase source](src/index.md).
+- 📖 **Section introductions:** Display the sidebar group and page icon above the first heading.
+- 💻 **Code blocks:** Add line numbers, a language label, and a copy button with standard Markdown fences.
+- 🖼️ **Preview panels:** Wrap a live example in `Principle` and add an optional caption.
+- 🔀 **Process diagrams:** Connect steps with `Flow` or show branching paths with `Diagram`.
+
+<br />
+
+## Getting started
+
+Requirements: Node.js 22.12 or later, npm, and Git.
+
+Install Vitetheme from GitHub in your project root:
 
 ```sh
 npm install -D vitepress@2.0.0-alpha.17 vue@3 github:xLongLink/vitetheme#main
 ```
 
-In your VitePress site root, create `.vitepress/theme/index.ts`:
+Create `.vitepress/theme/index.ts` in your VitePress site root:
 
 ```ts
 export { default } from 'vitetheme'
@@ -34,35 +61,47 @@ export default defineConfig<ThemeConfig>({
 })
 ```
 
-Keep your own pages, logo, navigation, and deployment base in your site.
-Set `defaultAccent` to `Purple` or `Teal` for first-time visitors. The browser remembers each reader's selection for this site.
-Set `themeConfig.accent` instead to fix the color and hide the picker.
-The preset defaults to dark mode and hides the right outline. Override with
-`appearance: true` and `themeConfig: { aside: true }` as needed.
+Create `index.md` in the site root and start the development server there:
 
-Create `index.md` in the site root and run `npx vitepress dev` there.
-For a site under `docs/`, run `npx vitepress dev docs` from the project root.
+```sh
+npx vitepress dev
+```
 
-## Components
+Open [http://localhost:5173/](http://localhost:5173/). If your site lives in `docs/`, run `npx vitepress dev docs` from the project root instead.
 
-See [the Markdown example](src/components.md) for usage.
+<br />
 
-- [Landing page example](src/index.md): `Landing` renders feature cards from `text`, `description`, `link`, and `icon`. Supply artwork, a title, and a shell fence in the `background`, `title`, and `install` slots.
-- The first `#` heading inherits its group name and icon from `sidebar(groups)` or `sidebarLink(item)` in `vitetheme/config`.
-- Standard Markdown code fences include an accent frame, language label, line numbers, and a copy button.
-- `Principle` places an optional `caption` below the frame. Use `#visual` for diagrams that already have their own panels.
-- `Flow` draws steps as `[label, value, icon]` tuples. Icons are `file` (default), `book`, `database`, `settings`, `terminal`, and `check`.
-- `Diagram` accepts `DiagramNode`, `DiagramArrow`, `DiagramBranches` and an optional `#summary` slot for custom processes.
+## How it works
 
-## Preview this repository
+The theme registers [components you can use directly in Markdown](src/components.md). The preset supplies site defaults. Set your logo, navigation, and deployment base in `.vitepress/config.mts`.
+
+- **Accent:** Set `themeConfig.defaultAccent` to `'Purple'` or `'Teal'` for first-time visitors. The browser remembers each reader’s choice. Use `themeConfig.accent` instead to lock the color and hide the picker.
+- **Color mode:** The site starts in dark mode. Set `appearance: true` to follow the reader’s system preference on the first visit.
+- **Page outline:** Set `themeConfig.aside` to `true` to show the outline on the right.
+
+<br />
+
+## Contribute to Vitetheme
+
+Run these commands from the repository root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:5173/vitetheme/. Run `npm run build` to check static rendering.
+Open [http://localhost:5173/vitetheme/](http://localhost:5173/vitetheme/) to preview the showcase. Run `npm run build` to check static rendering.
 
-## License
+<br />
 
-[Apache 2.0](LICENSE). Adapted from the [EZstorages documentation theme](https://github.com/xLongLink/ezstorage/tree/main/docs/.vitepress/theme).
+---
+
+<div align="center">
+
+LongLink - 2026
+
+[Apache 2.0 license](LICENSE) &nbsp; · &nbsp; [Documentation](https://xlonglink.github.io/vitetheme/getting-started.html) &nbsp; · &nbsp; [Issues](https://github.com/xLongLink/vitetheme/issues)
+
+</div>
+
+---
