@@ -1,23 +1,42 @@
 <script setup lang="ts">
-import { onMounted, ref, useId, watch } from 'vue';
+import { nextTick, onMounted, ref, useId, watch } from 'vue';
 import Principle from './Principle.vue';
 
 const props = defineProps<{ source: string }>();
 const id = `diagram-${useId()}`;
 const svg = ref('');
+const diagram = ref<HTMLDivElement>();
+const failed = ref(false);
+
+function alignArrowheads(root: HTMLDivElement) {
+    for (const edge of root.querySelectorAll<SVGPathElement>('.flowchart-link[data-look="handDrawn"][marker-end]')) {
+        const length = edge.getTotalLength();
+        if (!length) continue;
+        // Orient the marker along the last 8px rather than the final pen wobble.
+        const start = edge.getPointAtLength(Math.max(0, length - 8));
+        const end = edge.getPointAtLength(length);
+        edge.setAttribute('d', `${edge.getAttribute('d')} l${(end.x - start.x) / 16} ${(end.y - start.y) / 16}`);
+    }
+}
 
 onMounted(() => {
     watch(() => props.source, async (source, _, onCleanup) => {
         let active = true;
         onCleanup(() => { active = false });
         svg.value = '';
+        failed.value = false;
         try {
             const { default: mermaid } = await import('./mermaid');
             await document.fonts.load('600 24px Caveat');
             if (!active) return;
             const result = await mermaid.render(id, source);
-            if (active) svg.value = result.svg;
+            if (!active) return;
+            svg.value = result.svg;
+            await nextTick();
+            if (active && diagram.value) alignArrowheads(diagram.value);
         } catch (error) {
+            if (!active) return;
+            failed.value = true;
             console.error('Could not render Mermaid diagram', error);
         }
     }, { immediate: true });
@@ -27,9 +46,9 @@ onMounted(() => {
 <template>
     <Principle>
         <template #visual>
-            <div class="diagram">
+            <div ref="diagram" class="diagram" :aria-busy="!svg && !failed">
                 <div v-if="svg" v-html="svg" />
-                <pre v-else>{{ source }}</pre>
+                <pre v-else-if="failed">{{ source }}</pre>
             </div>
         </template>
     </Principle>
@@ -43,6 +62,7 @@ onMounted(() => {
     color: var(--vp-c-text-1);
     overflow-x: auto;
 }
+.diagram[aria-busy="true"] { min-height: 12rem }
 .diagram :deep(svg) { display: block; margin-inline: auto; height: auto }
 .diagram :deep(svg.flowchart) { max-width: 650px !important }
 .diagram :deep(.flowchart .label .row + .row tspan) { font-size: .88em }
