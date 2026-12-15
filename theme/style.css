@@ -190,7 +190,7 @@
 .vp-doc h3 { font-size: clamp(21px, 3vw, 25px); margin: 32px 0 12px }
 .vp-doc h4 { margin: 24px 0 12px }
 .vp-doc a { text-underline-offset: 3px }
-.vp-doc strong { color: var(--vp-c-brand-1) }
+.vp-doc :is(p, li) strong:not(a *, .custom-block *) { color: color-mix(in srgb, var(--vp-c-text-2) 70%, var(--vp-c-text-1)) }
 .vp-doc :is(p, ul > li):not(.custom-block *) { color: var(--vp-c-text-2) }
 .vp-doc :is(p, li) { font-size: clamp(16px, 2vw, 17.5px); line-height: 1.8; font-weight: 370 }
 .vp-doc .custom-block.warning { border-inline-start: 5px solid #eab308; background: #fef3c7; color: #713f12 }
