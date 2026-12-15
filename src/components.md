@@ -70,11 +70,11 @@ Use a `mermaid` fence to draw a process.
 
 ```mermaid
 flowchart LR
-    A("Source<br/>Markdown") --> B("Build<br/>VitePress")
+    A("Source<br/>Markdown") --> B("Build<br/>VitePress"):::primary
     B --> C("Output<br/>HTML"):::output
 ```
 
-Use parentheses for rounded cards and `:::output` to highlight results in the theme accent. To show two outputs, draw two arrows from the same step:
+Use parentheses for rounded cards. `:::primary` applies the theme accent to a node’s border and label. `:::output` accents only the border. To show two outputs, draw two arrows from the same step:
 
 ```mermaid
 flowchart LR

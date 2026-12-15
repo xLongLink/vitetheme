@@ -69,9 +69,10 @@ onMounted(() => {
 .diagram :deep(.flowchart .rough-node) {
     --card-color: var(--vp-c-text-2);
 }
-.diagram :deep(.flowchart .rough-node.output) {
+.diagram :deep(.flowchart .rough-node:is(.output, .primary)) {
     --card-color: var(--vp-c-brand-1);
 }
+.diagram :deep(.flowchart .rough-node.primary :is(text, tspan)) { fill: var(--card-color) !important }
 .diagram :deep(.flowchart .rough-node .label-container path:last-child) { stroke: var(--card-color) }
 .diagram :deep(.flowchart text), .diagram :deep(.flowchart tspan) { fill: var(--vp-c-text-1) !important }
 .diagram :deep(.flowchart .edgeLabel rect) { fill: var(--vp-c-bg-soft) !important }
